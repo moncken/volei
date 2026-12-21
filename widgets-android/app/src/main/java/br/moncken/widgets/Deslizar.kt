@@ -61,6 +61,7 @@ object Deslizar {
 }
 
 class CurioPilhaService : RemoteViewsService() {
+    companion object { val LAYOUTS = intArrayOf(R.layout.item_curio_swipe_0, R.layout.item_curio_swipe_1, R.layout.item_curio_swipe_2) }
     override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = object : RemoteViewsFactory {
         val ctx: Context = applicationContext
         var lista: List<Curio> = emptyList(); var inicio = 0; var virada = -1
@@ -70,7 +71,7 @@ class CurioPilhaService : RemoteViewsService() {
         }
         override fun onDestroy() {}
         override fun getCount() = lista.size
-        override fun getViewTypeCount() = 1
+        override fun getViewTypeCount() = 3
         override fun getItemId(pos: Int) = pos.toLong()
         override fun hasStableIds() = true
         override fun getLoadingView(): RemoteViews? = null
@@ -78,7 +79,7 @@ class CurioPilhaService : RemoteViewsService() {
             val idx = (inicio + pos) % lista.size
             val c = lista[idx]
             val porque = idx == virada
-            return RemoteViews(ctx.packageName, R.layout.item_curio_swipe).apply {
+            return RemoteViews(ctx.packageName, LAYOUTS[idx % 3]).apply {
                 setInt(R.id.card, "setBackgroundResource", Paleta.cartao(idx))
                 setTextViewText(R.id.fact, c.fato)
                 setTextViewText(R.id.why, c.porque)
@@ -91,6 +92,7 @@ class CurioPilhaService : RemoteViewsService() {
 }
 
 class NewsPilhaService : RemoteViewsService() {
+    companion object { val LAYOUTS = intArrayOf(R.layout.item_news_swipe_0, R.layout.item_news_swipe_1, R.layout.item_news_swipe_2) }
     override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = object : RemoteViewsFactory {
         val ctx: Context = applicationContext
         var lista: List<Noticia> = emptyList()
@@ -98,13 +100,13 @@ class NewsPilhaService : RemoteViewsService() {
         override fun onDataSetChanged() { lista = Noticias.salvas(ctx) }
         override fun onDestroy() {}
         override fun getCount() = lista.size
-        override fun getViewTypeCount() = 1
+        override fun getViewTypeCount() = 3
         override fun getItemId(pos: Int) = pos.toLong()
         override fun hasStableIds() = true
         override fun getLoadingView(): RemoteViews? = null
         override fun getViewAt(pos: Int): RemoteViews {
             val n = lista[pos]
-            return RemoteViews(ctx.packageName, R.layout.item_news_swipe).apply {
+            return RemoteViews(ctx.packageName, LAYOUTS[pos % 3]).apply {
                 setInt(R.id.card, "setBackgroundResource", Paleta.cartao(NewsWidget.CORES[pos % 3]))
                 setTextViewText(R.id.title, n.titulo)
                 setTextViewText(R.id.source, "${n.tema} · ${n.fonte}")

@@ -33,7 +33,7 @@ private fun iniciarWork(ctx: Context) = runCatching {
 private fun modoTocar(ctx: Context) =
     ctx.getSharedPreferences("estado", Context.MODE_PRIVATE).edit().putString("modo", Modo.TOCAR).commit()
 
-private fun noticiasExemplo(ctx: Context) {
+internal fun noticiasExemplo(ctx: Context) {
     val arr = JSONArray()
     listOf(
         Triple("Programa de reflorestamento planta meio milhão de mudas nativas por ano em áreas impactadas pela Usina de Porto Primavera", "g1 Natureza", "Natureza"),
@@ -106,7 +106,7 @@ class VisualTest {
         val longo = todas.indices.maxBy { todas[it].fato.length }
         val longoPq = todas.indices.maxBy { todas[it].porque.length }
         fun curio(idx: Int, porque: Boolean): View {
-            val rv = android.widget.RemoteViews(ctx.packageName, R.layout.item_curio_swipe)
+            val rv = android.widget.RemoteViews(ctx.packageName, R.layout.item_curio_swipe_0)
             rv.setInt(R.id.card, "setBackgroundResource", Paleta.cartao(idx))
             rv.setTextViewText(R.id.fact, todas[idx].fato); rv.setTextViewText(R.id.why, todas[idx].porque)
             rv.setViewVisibility(R.id.fact, if (porque) View.GONE else View.VISIBLE)
@@ -114,7 +114,7 @@ class VisualTest {
             return rv.apply(ctx, android.widget.FrameLayout(ctx))
         }
         val n = Noticias.salvas(ctx)[0]
-        val rv = android.widget.RemoteViews(ctx.packageName, R.layout.item_news_swipe)
+        val rv = android.widget.RemoteViews(ctx.packageName, R.layout.item_news_swipe_0)
         rv.setTextViewText(R.id.title, n.titulo); rv.setTextViewText(R.id.source, "${n.tema} · ${n.fonte}")
         val news = rv.apply(ctx, android.widget.FrameLayout(ctx))
         val tela = LinearLayout(ctx).apply {

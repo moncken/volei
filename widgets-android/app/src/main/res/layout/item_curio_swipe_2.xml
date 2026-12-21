@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado: 3 variações que só mudam a inclinação. minWidth/minHeight grandes fazem o cartão
+     ocupar todo o espaço: se ele for menor, o StackView do Android espalha a pilha em escada. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:minWidth="2000dp"
+    android:minHeight="2000dp">
+    <LinearLayout
+        android:id="@+id/card"
+        android:minWidth="2000dp"
+        android:minHeight="2000dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="9dp"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="9dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp"
+        android:rotation="-0.7"
+        android:background="@drawable/card_ambar"
+        android:orientation="vertical">
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="24dp">
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="5dp"
+                android:layout_gravity="center_horizontal|top"
+                android:layout_marginTop="9dp"
+                android:background="@drawable/entalhe" />
+        </FrameLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+            <TextView
+                android:id="@+id/fact"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoSizeMaxTextSize="22sp"
+                android:autoSizeMinTextSize="10sp"
+                android:autoSizeStepGranularity="0.5sp"
+                android:autoSizeTextType="uniform"
+                android:fontFamily="@font/fraunces_semibold"
+                android:gravity="center_vertical"
+                android:lineSpacingMultiplier="1.04"
+                android:textColor="@color/tinta" />
+            <LinearLayout
+                android:id="@+id/back"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/fraunces_italic"
+                    android:text="Por quê?"
+                    android:textColor="@color/tinta"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/why"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:autoSizeMaxTextSize="15sp"
+                    android:autoSizeMinTextSize="8sp"
+                    android:autoSizeStepGranularity="0.5sp"
+                    android:autoSizeTextType="uniform"
+                    android:fontFamily="@font/manrope_medium"
+                    android:lineSpacingMultiplier="1.05"
+                    android:textColor="@color/tinta" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>
