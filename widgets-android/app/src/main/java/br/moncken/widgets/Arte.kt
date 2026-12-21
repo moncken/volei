@@ -96,55 +96,85 @@ object Arte {
         val c = Canvas(bmp)
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
 
+        // Em cartões pequenos tudo encolhe junto (até 70%).
+        val k = min(1f, min(t.wDp / 250f, t.hDp / 165f)).coerceAtLeast(0.7f)
+        val u = s * k
+        // Estreito: o botão não cabe ao lado do rótulo e desce para o canto de baixo (como no widget do Claude).
+        val estreito = t.wDp < 205f
+        // Baixo demais: sem botão; o cartão inteiro continua sendo tocável.
+        val semBotao = t.hDp < 112f
+        // Uma fileira só: sem a linha do rótulo nem rodapé; o texto ocupa tudo.
+        val faixa = t.hDp < 90f
+
         // Cartão: margem para a inclinação e a sombra suave embaixo.
-        val r = 26 * s
+        val r = 24 * u
         val caixa = RectF(4 * s, 7 * s, t.wPx - 6 * s, t.hPx - 10 * s)
         p.color = 0x2E140A2E
         c.drawRoundRect(RectF(caixa.left + 2 * s, caixa.top + 5 * s, caixa.right - 2 * s, caixa.bottom + 5 * s), r, r, p)
         p.color = cor
         c.drawRoundRect(caixa, r, r, p)
 
-        val pad = 18 * s
+        val pad = 17 * u
         val esq = caixa.left + pad
         val dir = caixa.right - pad
-        var y = caixa.top + 16 * s
+        var y = caixa.top + 15 * u
+        var fim = caixa.bottom - 14 * u
 
-        // Linha de cima: ícone num círculo claro, rótulo e, à direita, o botão.
-        val diam = 24 * s
-        val meio = y + diam / 2
-        p.color = 0xF2FFFFFF.toInt()
-        c.drawCircle(esq + diam / 2, meio, diam / 2, p)
-        val ic = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = fs.icones; textSize = 16 * s; color = TINTA; textAlign = Paint.Align.CENTER }
-        centrado(c, icone(rotulo), esq + diam / 2, meio, ic)
+        if (!faixa) {
+            // Linha de cima: ícone num círculo claro e o rótulo.
+            val diam = 24 * u
+            val meio = y + diam / 2
+            p.color = 0xF2FFFFFF.toInt()
+            c.drawCircle(esq + diam / 2, meio, diam / 2, p)
+            val ic = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = fs.icones; textSize = 16 * u; color = TINTA; textAlign = Paint.Align.CENTER }
+            centrado(c, icone(rotulo), esq + diam / 2, meio, ic)
 
-        val bp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = fs.titulo; textSize = 13 * s; color = TINTA }
-        val seta = TextPaint(ic).apply { textSize = 15 * s; textAlign = Paint.Align.LEFT }
-        val alt = 26 * s
-        val largBotao = 12 * s + bp.measureText(botao) + 1 * s + seta.measureText("chevron_right") + 7 * s
-        val bot = RectF(dir - largBotao, meio - alt / 2, dir, meio + alt / 2)
-        p.color = 0x1F1E1530
-        c.drawRoundRect(bot, alt / 2, alt / 2, p)
-        centrado(c, botao, bot.left + 12 * s, meio, bp)
-        centrado(c, "chevron_right", bot.left + 12 * s + bp.measureText(botao) + 1 * s, meio, seta)
-
-        val rot = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = fs.titulo; textSize = 14 * s; color = TINTA }
-        val xRot = esq + diam + 8 * s
-        centrado(c, elipse(rotulo, rot, bot.left - 8 * s - xRot), xRot, meio, rot)
-        y += diam + 9 * s
-
-        // Linha de baixo (só nas notícias): fonte e contador, discretos.
-        var fim = caixa.bottom - 15 * s
-        if (rodape != null || contador != null) {
-            val rp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = fs.negrito; textSize = 11.5f * s; color = 0xBF1E1530.toInt() }
-            val cy = fim - 7 * s
-            var limite = dir
-            if (contador != null) {
-                val cp = TextPaint(rp).apply { textAlign = Paint.Align.RIGHT }
-                centrado(c, contador, dir, cy, cp)
-                limite = dir - cp.measureText(contador) - 10 * s
+            // Botão (pílula com seta): ao lado do rótulo ou, se estreito, no canto de baixo.
+            val bp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = fs.titulo; textSize = 13 * u; color = TINTA }
+            val seta = TextPaint(ic).apply { textSize = 15 * u; textAlign = Paint.Align.LEFT }
+            val alt = 26 * u
+            val largBotao = 12 * u + bp.measureText(botao) + 1 * u + seta.measureText("chevron_right") + 7 * u
+            var bot: RectF? = null
+            if (!semBotao) {
+                val cy = if (estreito) fim - alt / 2 else meio
+                bot = RectF(dir - largBotao, cy - alt / 2, dir, cy + alt / 2)
+                p.color = 0x1F1E1530
+                c.drawRoundRect(bot, alt / 2, alt / 2, p)
+                centrado(c, botao, bot.left + 12 * u, cy, bp)
+                centrado(c, "chevron_right", bot.left + 12 * u + bp.measureText(botao) + 1 * u, cy, seta)
             }
-            if (rodape != null) centrado(c, elipse(rodape, rp, limite - esq), esq, cy, rp)
-            fim -= 14 * s + 1 * s
+
+            val rp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = fs.negrito; textSize = 11.5f * u; color = 0xBF1E1530.toInt() }
+            // Fim do rótulo: antes do botão (se ele está em cima) ou do contador (se o estreito o leva para cima).
+            var limiteRotulo = if (bot != null && !estreito) bot.left - 8 * u else dir
+            var contadorFeito = false
+            if (contador != null && (estreito || semBotao) && t.wDp >= 140f) {
+                val cp = TextPaint(rp).apply { textAlign = Paint.Align.RIGHT }
+                centrado(c, contador, dir, meio, cp)
+                limiteRotulo = dir - cp.measureText(contador) - 8 * u
+                contadorFeito = true
+            }
+            val rot = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { typeface = fs.titulo; textSize = 14 * u; color = TINTA }
+            val xRot = esq + diam + 8 * u
+            centrado(c, elipse(rotulo, rot, limiteRotulo - xRot), xRot, meio, rot)
+            y += diam + 9 * u
+
+            // Linha de baixo: fonte (e contador) discretos; no estreito dividem a linha com o botão.
+            val restoContador = if (contadorFeito || estreito || semBotao) null else contador
+            if (estreito && bot != null) {
+                if (rodape != null && bot.left - 8 * u - esq > 40 * u) centrado(c, elipse(rodape, rp, bot.left - 8 * u - esq), esq, bot.centerY(), rp)
+                fim = bot.top - 6 * u
+            } else if (rodape != null || restoContador != null) {
+                val cy = fim - 7 * u
+                var limite = dir
+                if (restoContador != null) {
+                    val cp = TextPaint(rp).apply { textAlign = Paint.Align.RIGHT }
+                    centrado(c, restoContador, dir, cy, cp)
+                    limite = dir - cp.measureText(restoContador) - 10 * u
+                }
+                if (rodape != null) centrado(c, elipse(rodape, rp, limite - esq), esq, cy, rp)
+                fim -= 15 * u
+            }
         }
 
         // Texto principal: o maior tamanho que couber, alinhado em cima. Se nem o menor couber, termina em "…".
@@ -154,7 +184,7 @@ object Arte {
             color = TINTA
         }
         val largTexto = (dir - esq).toInt()
-        val (maxSp, minSp, entre) = if (tipo == Texto.TITULO) Triple(26f, 11.5f, 1.05f) else Triple(17f, 9.5f, 1.1f)
+        val (maxSp, minSp, entre) = if (tipo == Texto.TITULO) Triple(26f, 10.5f, 1.05f) else Triple(17f, 9f, 1.1f)
         fun montar(linhas: Int) = StaticLayout.Builder.obtain(texto, 0, texto.length, tp, largTexto)
             .setAlignment(Layout.Alignment.ALIGN_NORMAL)
             .setLineSpacing(0f, entre)

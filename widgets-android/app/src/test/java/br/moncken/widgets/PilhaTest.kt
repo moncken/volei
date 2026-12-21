@@ -67,4 +67,14 @@ class PilhaTest {
     @Test fun porque() = desenhar("pilha_porque", 242, 192, true, false)
     @Test fun news() = desenhar("pilha_news", 242, 192, false, true)
     @Test fun curioGrande() = desenhar("pilha_curio_grande", 372, 236, false, false)
+
+    /** Tamanhos pequenos: área da pilha (widget menos 8dp). */
+    @Test fun pequenos() {
+        val tamanhos = listOf(158 to 158, 158 to 242, 242 to 110, 112 to 112, 112 to 82, 322 to 82)
+        for ((w, h) in tamanhos) {
+            desenhar("p_${w}x${h}_curio", w, h, false, false)
+            desenhar("p_${w}x${h}_porque", w, h, true, false)
+            desenhar("p_${w}x${h}_news", w, h, false, true)
+        }
+    }
 }
