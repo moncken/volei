@@ -6,15 +6,14 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.view.View
 import android.widget.RemoteViews
-import android.widget.RemoteViewsService
 
 /**
- * Widget Curiosidades. A pilha é montada à mão (dois cartões tortos de fundo + o cartão da frente
- * num AdapterViewFlipper com animação), porque o StackView do Android desenha os cartões em cascata.
- * Toda troca de cartão passa por aqui, então sabemos qual está na frente.
+ * Widget Curiosidades. Sem coleção (o launcher da Samsung ignorava a troca de cartão nela):
+ * o cartão da frente é desenhado direto no widget, em dois espaços (a/b) de um ViewFlipper.
+ * Para avançar, o próximo cartão é escrito no espaço escondido e o ViewFlipper troca de espaço,
+ * com animação. Tudo por atualização parcial, a mesma que já atualizava o contador.
  */
 class CurioWidget : AppWidgetProvider() {
 
@@ -27,25 +26,26 @@ class CurioWidget : AppWidgetProvider() {
         super.onReceive(ctx, intent)
         when (intent.action) {
             ACAO_VIRAR -> {
-                val item = intent.getIntExtra(EXTRA_ITEM, -1)
-                Prefs.setVirada(ctx, if (Prefs.virada(ctx) == item) -1 else item)
-                atualizarDados(ctx)
+                val pos = Prefs.posicao(ctx, TIPO)
+                val virada = if (Prefs.virada(ctx) == item(ctx, pos)) -1 else item(ctx, pos)
+                Prefs.setVirada(ctx, virada)
+                val slot = Prefs.slot(ctx, TIPO)
+                parcial(ctx) {
+                    setViewVisibility(Slots.FRONT[slot], if (virada == -1) View.VISIBLE else View.GONE)
+                    setViewVisibility(Slots.BACK[slot], if (virada == -1) View.GONE else View.VISIBLE)
+                }
             }
             ACAO_PROXIMA -> {
                 val total = Curiosidades.todas(ctx).size
                 val pos = (Prefs.posicao(ctx, TIPO) + 1) % total
+                val slot = 1 - Prefs.slot(ctx, TIPO)
                 Prefs.setPosicao(ctx, TIPO, pos)
-                val mgr = AppWidgetManager.getInstance(ctx)
-                ids(ctx).forEach { id ->
-                    // Posição absoluta (não "showNext"): continua certa mesmo se o launcher reaplicar a atualização.
-                    mgr.partiallyUpdateAppWidget(id, RemoteViews(ctx.packageName, R.layout.widget_curio).apply {
-                        setDisplayedChild(R.id.stack, pos)
-                        enfeitar(ctx, this, pos)
-                    })
-                }
-                if (Prefs.virada(ctx) != -1) {
-                    Prefs.setVirada(ctx, -1)
-                    atualizarDados(ctx)
+                Prefs.setSlot(ctx, TIPO, slot)
+                Prefs.setVirada(ctx, -1)
+                parcial(ctx) {
+                    preencher(ctx, this, slot, pos)
+                    setDisplayedChild(R.id.flipper, slot)
+                    enfeitar(ctx, this, pos)
                 }
             }
         }
@@ -55,11 +55,21 @@ class CurioWidget : AppWidgetProvider() {
         const val TIPO = "curio"
         const val ACAO_VIRAR = "br.moncken.widgets.VIRAR"
         const val ACAO_PROXIMA = "br.moncken.widgets.PROXIMA_CURIO"
-        const val EXTRA_ITEM = "item"
 
         fun item(ctx: Context, pos: Int): Int {
             val total = Curiosidades.todas(ctx).size
             return (Curiosidades.inicioDoDia(total) + pos) % total
+        }
+
+        fun preencher(ctx: Context, rv: RemoteViews, slot: Int, pos: Int, virada: Boolean = false) {
+            val idx = item(ctx, pos)
+            val c = Curiosidades.todas(ctx)[idx]
+            rv.setInt(Slots.CARD[slot], "setBackgroundResource", Paleta.cartao(idx))
+            rv.setTextViewText(Slots.NUM[slot], "Nº ${idx + 1}")
+            rv.setTextViewText(Slots.FACT[slot], c.fato)
+            rv.setTextViewText(Slots.WHY[slot], c.porque)
+            rv.setViewVisibility(Slots.FRONT[slot], if (virada) View.GONE else View.VISIBLE)
+            rv.setViewVisibility(Slots.BACK[slot], if (virada) View.VISIBLE else View.GONE)
         }
 
         /** Contador e cores dos dois cartões de trás (as dos próximos da fila). */
@@ -71,27 +81,34 @@ class CurioWidget : AppWidgetProvider() {
         }
 
         fun montar(ctx: Context, id: Int) = RemoteViews(ctx.packageName, R.layout.widget_curio).apply {
-            val servico = Intent(ctx, CurioService::class.java)
-                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-            servico.data = Uri.parse(servico.toUri(Intent.URI_INTENT_SCHEME))
-            @Suppress("DEPRECATION")
-            setRemoteAdapter(R.id.stack, servico)
-            setEmptyView(R.id.stack, R.id.empty)
-            // Ao remontar, a pilha recomeça do primeiro cartão do dia (o adaptador ainda não está
-            // conectado aqui, então pedir outra posição seria ignorado e o contador ficaria errado).
-            Prefs.setPosicao(ctx, TIPO, 0)
-            enfeitar(ctx, this, 0)
+            val total = Curiosidades.todas(ctx).size
+            val pos = Prefs.posicao(ctx, TIPO) % total
+            val slot = Prefs.slot(ctx, TIPO)
+            preencher(ctx, this, slot, pos, Prefs.virada(ctx) == item(ctx, pos))
+            preencher(ctx, this, 1 - slot, (pos + total - 1) % total)
+            setDisplayedChild(R.id.flipper, slot)
+            enfeitar(ctx, this, pos)
+            setViewVisibility(R.id.empty, View.GONE)
 
-            val virar = Intent(ctx, CurioWidget::class.java).setAction(ACAO_VIRAR)
-            setPendingIntentTemplate(R.id.stack, PendingIntent.getBroadcast(
-                ctx, id, virar, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE))
+            val virar = PendingIntent.getBroadcast(ctx, 0,
+                Intent(ctx, CurioWidget::class.java).setAction(ACAO_VIRAR),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            Slots.CARD.forEach { setOnClickPendingIntent(it, virar) }
 
-            val proxima = PendingIntent.getBroadcast(
-                ctx, 100_000 + id, Intent(ctx, CurioWidget::class.java).setAction(ACAO_PROXIMA),
+            val proxima = PendingIntent.getBroadcast(ctx, 1,
+                Intent(ctx, CurioWidget::class.java).setAction(ACAO_PROXIMA),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             setOnClickPendingIntent(R.id.btn_next, proxima)
             setOnClickPendingIntent(R.id.pile1, proxima)
             setOnClickPendingIntent(R.id.pile2, proxima)
+        }
+
+        fun ids(ctx: Context): IntArray = AppWidgetManager.getInstance(ctx)
+            .getAppWidgetIds(ComponentName(ctx, CurioWidget::class.java))
+
+        private fun parcial(ctx: Context, bloco: RemoteViews.() -> Unit) {
+            val mgr = AppWidgetManager.getInstance(ctx)
+            ids(ctx).forEach { mgr.partiallyUpdateAppWidget(it, RemoteViews(ctx.packageName, R.layout.widget_curio).apply(bloco)) }
         }
 
         fun remontarTodos(ctx: Context) {
@@ -99,55 +116,14 @@ class CurioWidget : AppWidgetProvider() {
             ids(ctx).forEach { mgr.updateAppWidget(it, montar(ctx, it)) }
         }
 
-        fun ids(ctx: Context): IntArray = AppWidgetManager.getInstance(ctx)
-            .getAppWidgetIds(ComponentName(ctx, CurioWidget::class.java))
-
-        /** Recarrega os cartões (virar, ou troca do dia) e reaplica contador e pilha. */
-        @Suppress("DEPRECATION")
+        /** Chamado várias vezes ao dia: se virou o dia, a fila recomeça na curiosidade nova. */
         fun atualizarDados(ctx: Context) {
-            val ids = ids(ctx)
-            if (ids.isEmpty()) return
-            val mgr = AppWidgetManager.getInstance(ctx)
-            mgr.notifyAppWidgetViewDataChanged(ids, R.id.stack)
-            val pos = Prefs.posicao(ctx, TIPO)
-            ids.forEach { mgr.partiallyUpdateAppWidget(it, RemoteViews(ctx.packageName, R.layout.widget_curio).apply { enfeitar(ctx, this, pos) }) }
-        }
-    }
-}
-
-class CurioService : RemoteViewsService() {
-    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = Fabrica(applicationContext)
-
-    private class Fabrica(val ctx: Context) : RemoteViewsFactory {
-        private var lista: List<Curio> = emptyList()
-        private var inicio = 0
-        private var virada = -1
-
-        override fun onCreate() {}
-        override fun onDataSetChanged() {
-            lista = Curiosidades.todas(ctx)
-            inicio = Curiosidades.inicioDoDia(lista.size)
-            virada = Prefs.virada(ctx)
-        }
-        override fun onDestroy() {}
-        override fun getCount() = lista.size
-        override fun getViewTypeCount() = 1
-        override fun getItemId(pos: Int) = pos.toLong()
-        override fun hasStableIds() = true
-        override fun getLoadingView(): RemoteViews? = null
-
-        override fun getViewAt(pos: Int): RemoteViews {
-            val idx = (inicio + pos) % lista.size
-            val c = lista[idx]
-            return RemoteViews(ctx.packageName, R.layout.item_curio).apply {
-                setInt(R.id.card, "setBackgroundResource", Paleta.cartao(idx))
-                setTextViewText(R.id.num, "Nº ${idx + 1}")
-                setTextViewText(R.id.fact, c.fato)
-                setTextViewText(R.id.why, c.porque)
-                val mostrarPorque = idx == virada
-                setViewVisibility(R.id.front, if (mostrarPorque) View.GONE else View.VISIBLE)
-                setViewVisibility(R.id.back, if (mostrarPorque) View.VISIBLE else View.GONE)
-                setOnClickFillInIntent(R.id.card, Intent().putExtra(CurioWidget.EXTRA_ITEM, idx))
+            val hoje = java.time.LocalDate.now().toEpochDay().toInt()
+            if (Prefs.posicao(ctx, "dia_curio") != hoje) {
+                Prefs.setPosicao(ctx, "dia_curio", hoje)
+                Prefs.setPosicao(ctx, TIPO, 0)
+                Prefs.setVirada(ctx, -1)
+                remontarTodos(ctx)
             }
         }
     }

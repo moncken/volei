@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O próximo cartão sobe do fundo da pilha para a frente. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="420"
+    android:startOffset="120"
+    android:interpolator="@android:anim/decelerate_interpolator">
+    <scale android:fromXScale="0.95" android:toXScale="1" android:fromYScale="0.95" android:toYScale="1" android:pivotX="50%" android:pivotY="50%" />
+    <rotate android:fromDegrees="4.3" android:toDegrees="0" android:pivotX="50%" android:pivotY="50%" />
+    <translate android:fromYDelta="4%" android:toYDelta="0%" />
+    <alpha android:fromAlpha="0" android:toAlpha="1" />
+</set>

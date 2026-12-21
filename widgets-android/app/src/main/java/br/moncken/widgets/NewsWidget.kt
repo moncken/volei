@@ -9,9 +9,10 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.RemoteViews
-import android.widget.RemoteViewsService
 
+/** Widget Boas notícias, com os mesmos dois espaços de cartão do widget Curiosidades. */
 class NewsWidget : AppWidgetProvider() {
 
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
@@ -22,15 +23,18 @@ class NewsWidget : AppWidgetProvider() {
     override fun onReceive(ctx: Context, intent: Intent) {
         super.onReceive(ctx, intent)
         if (intent.action == ACAO_PROXIMA) {
-            val total = Noticias.salvas(ctx).size
-            if (total == 0) return
-            val pos = (Prefs.posicao(ctx, TIPO) + 1) % total
+            val lista = Noticias.salvas(ctx)
+            if (lista.isEmpty()) return
+            val pos = (Prefs.posicao(ctx, TIPO) + 1) % lista.size
+            val slot = 1 - Prefs.slot(ctx, TIPO)
             Prefs.setPosicao(ctx, TIPO, pos)
+            Prefs.setSlot(ctx, TIPO, slot)
             val mgr = AppWidgetManager.getInstance(ctx)
             ids(ctx).forEach { id ->
                 mgr.partiallyUpdateAppWidget(id, RemoteViews(ctx.packageName, R.layout.widget_news).apply {
-                    setDisplayedChild(R.id.stack, pos)
-                    enfeitar(ctx, this, pos)
+                    preencher(ctx, this, slot, pos, lista)
+                    setDisplayedChild(R.id.flipper, slot)
+                    enfeitar(this, pos, lista.size)
                 })
             }
         }
@@ -44,44 +48,57 @@ class NewsWidget : AppWidgetProvider() {
         fun ids(ctx: Context): IntArray = AppWidgetManager.getInstance(ctx)
             .getAppWidgetIds(ComponentName(ctx, NewsWidget::class.java))
 
-        fun enfeitar(ctx: Context, rv: RemoteViews, pos: Int) {
-            val total = Noticias.salvas(ctx).size
+        fun preencher(ctx: Context, rv: RemoteViews, slot: Int, pos: Int, lista: List<Noticia>) {
+            val n = lista[pos]
+            rv.setInt(Slots.CARD[slot], "setBackgroundResource", Paleta.cartao(CORES[pos % 3]))
+            rv.setViewVisibility(Slots.TAG[slot], View.VISIBLE)
+            rv.setTextViewText(Slots.TAG[slot], n.tema)
+            rv.setTextViewText(Slots.TITLE[slot], n.titulo)
+            rv.setTextViewText(Slots.SUMMARY[slot], n.resumo)
+            rv.setTextViewText(Slots.SOURCE[slot], "Fonte: ${n.fonte} · toque no título para ler")
+            // Modelo explícito (exigência do Android 14); o link vai nos dados da intenção.
+            val abrir = PendingIntent.getActivity(ctx, 10 + slot,
+                Intent(ctx, AbrirMateriaActivity::class.java).setData(Uri.parse(n.link)),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            rv.setOnClickPendingIntent(Slots.TITLE[slot], abrir)
+            rv.setOnClickPendingIntent(Slots.CARD[slot], abrir)
+        }
+
+        fun enfeitar(rv: RemoteViews, pos: Int, total: Int) {
             rv.setTextViewText(R.id.counter, if (total == 0) "" else "${pos + 1} de $total hoje")
             rv.setInt(R.id.pile1, "setBackgroundResource", Paleta.cartao(CORES[(pos + 1) % 3]))
             rv.setInt(R.id.pile2, "setBackgroundResource", Paleta.cartao(CORES[(pos + 2) % 3]))
         }
 
         fun montar(ctx: Context, id: Int) = RemoteViews(ctx.packageName, R.layout.widget_news).apply {
-            val servico = Intent(ctx, NewsService::class.java)
-                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-            servico.data = Uri.parse(servico.toUri(Intent.URI_INTENT_SCHEME))
-            @Suppress("DEPRECATION")
-            setRemoteAdapter(R.id.stack, servico)
-            setEmptyView(R.id.stack, R.id.empty)
-            Prefs.setPosicao(ctx, TIPO, 0)
-            enfeitar(ctx, this, 0)
-
-            // Modelo explícito (exigência do Android 14); cada cartão completa com o link.
-            val abrir = Intent(ctx, AbrirMateriaActivity::class.java)
-            setPendingIntentTemplate(R.id.stack, PendingIntent.getActivity(
-                ctx, id, abrir, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE))
-
-            val proxima = PendingIntent.getBroadcast(
-                ctx, 200_000 + id, Intent(ctx, NewsWidget::class.java).setAction(ACAO_PROXIMA),
+            val lista = Noticias.salvas(ctx)
+            val proxima = PendingIntent.getBroadcast(ctx, 2,
+                Intent(ctx, NewsWidget::class.java).setAction(ACAO_PROXIMA),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             setOnClickPendingIntent(R.id.btn_next, proxima)
             setOnClickPendingIntent(R.id.pile1, proxima)
             setOnClickPendingIntent(R.id.pile2, proxima)
+            if (lista.isEmpty()) {
+                setViewVisibility(R.id.flipper, View.GONE)
+                setViewVisibility(R.id.empty, View.VISIBLE)
+                enfeitar(this, 0, 0)
+                return@apply
+            }
+            setViewVisibility(R.id.flipper, View.VISIBLE)
+            setViewVisibility(R.id.empty, View.GONE)
+            val pos = Prefs.posicao(ctx, TIPO) % lista.size
+            val slot = Prefs.slot(ctx, TIPO)
+            preencher(ctx, this, slot, pos, lista)
+            preencher(ctx, this, 1 - slot, (pos + lista.size - 1) % lista.size, lista)
+            setDisplayedChild(R.id.flipper, slot)
+            enfeitar(this, pos, lista.size)
         }
 
-        /** Chamado depois de buscar notícias: recarrega e, se mudou o dia, volta para a primeira. */
-        @Suppress("DEPRECATION")
+        /** Depois de buscar: se chegaram notícias novas, volta para a primeira e redesenha. */
         fun atualizarDados(ctx: Context, novas: Boolean = false) {
-            val mgr = AppWidgetManager.getInstance(ctx)
-            val ids = ids(ctx)
-            if (ids.isEmpty()) return
-            if (novas) ids.forEach { mgr.updateAppWidget(it, montar(ctx, it)) }
-            mgr.notifyAppWidgetViewDataChanged(ids, R.id.stack)
+            if (!novas) return
+            Prefs.setPosicao(ctx, TIPO, 0)
+            remontarTodos(ctx)
         }
 
         fun remontarTodos(ctx: Context) {
@@ -102,36 +119,5 @@ class AbrirMateriaActivity : Activity() {
             }
         }
         finish()
-    }
-}
-
-class NewsService : RemoteViewsService() {
-    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = Fabrica(applicationContext)
-
-    private class Fabrica(val ctx: Context) : RemoteViewsFactory {
-        private var lista: List<Noticia> = emptyList()
-
-        override fun onCreate() {}
-        override fun onDataSetChanged() { lista = Noticias.salvas(ctx) }
-        override fun onDestroy() {}
-        override fun getCount() = lista.size
-        override fun getViewTypeCount() = 1
-        override fun getItemId(pos: Int) = pos.toLong()
-        override fun hasStableIds() = true
-        override fun getLoadingView(): RemoteViews? = null
-
-        override fun getViewAt(pos: Int): RemoteViews {
-            val n = lista[pos]
-            return RemoteViews(ctx.packageName, R.layout.item_news).apply {
-                setInt(R.id.card, "setBackgroundResource", Paleta.cartao(NewsWidget.CORES[pos % 3]))
-                setTextViewText(R.id.tag, n.tema)
-                setTextViewText(R.id.title, n.titulo)
-                setTextViewText(R.id.summary, n.resumo)
-                setTextViewText(R.id.source, "Fonte: ${n.fonte} · toque no título para ler")
-                val abrir = Intent().setData(Uri.parse(n.link))
-                setOnClickFillInIntent(R.id.title, abrir)
-                setOnClickFillInIntent(R.id.card, abrir)
-            }
-        }
     }
 }

@@ -71,13 +71,141 @@
             android:rotation="2.8"
             android:scaleX="0.97"
             android:scaleY="0.97" />
-        <AdapterViewFlipper
-            android:id="@+id/stack"
+        <ViewFlipper
+            android:id="@+id/flipper"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:inAnimation="@animator/card_in"
-            android:loopViews="true"
-            android:outAnimation="@animator/card_out" />
+            android:inAnimation="@anim/card_in"
+            android:outAnimation="@anim/card_out">
+        <LinearLayout
+            android:id="@+id/card_a"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="24dp"
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="21dp"
+            android:rotation="-1.5"
+            android:background="@drawable/card_menta"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tag_a"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/pill"
+                android:fontFamily="@font/manrope_bold"
+                android:letterSpacing="0.08"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp"
+                android:textAllCaps="true"
+                android:textColor="@color/tinta"
+                android:textSize="11sp" />
+            <TextView
+                android:id="@+id/title_a"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_weight="1"
+                android:autoSizeMaxTextSize="22sp"
+                android:autoSizeMinTextSize="14sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:fontFamily="@font/fraunces_semibold"
+                android:gravity="center_vertical"
+                android:lineSpacingMultiplier="1.08"
+                android:textColor="@color/tinta" />
+            <TextView
+                android:id="@+id/summary_a"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/manrope_medium"
+                android:maxLines="2"
+                android:textColor="@color/tinta_suave"
+                android:textSize="13sp" />
+            <TextView
+                android:id="@+id/source_a"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/manrope_bold"
+                android:maxLines="1"
+                android:textColor="@color/tinta_suave"
+                android:textSize="12sp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/card_b"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="24dp"
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="21dp"
+            android:rotation="-1.5"
+            android:background="@drawable/card_menta"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tag_b"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/pill"
+                android:fontFamily="@font/manrope_bold"
+                android:letterSpacing="0.08"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp"
+                android:textAllCaps="true"
+                android:textColor="@color/tinta"
+                android:textSize="11sp" />
+            <TextView
+                android:id="@+id/title_b"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_weight="1"
+                android:autoSizeMaxTextSize="22sp"
+                android:autoSizeMinTextSize="14sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:fontFamily="@font/fraunces_semibold"
+                android:gravity="center_vertical"
+                android:lineSpacingMultiplier="1.08"
+                android:textColor="@color/tinta" />
+            <TextView
+                android:id="@+id/summary_b"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/manrope_medium"
+                android:maxLines="2"
+                android:textColor="@color/tinta_suave"
+                android:textSize="13sp" />
+            <TextView
+                android:id="@+id/source_b"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/manrope_bold"
+                android:maxLines="1"
+                android:textColor="@color/tinta_suave"
+                android:textSize="12sp" />
+        </LinearLayout>
+        </ViewFlipper>
         <TextView
             android:id="@+id/empty"
             android:layout_width="match_parent"
@@ -89,6 +217,7 @@
             android:shadowRadius="8"
             android:text="Buscando as boas notícias de hoje…"
             android:textColor="#FFFFFF"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            android:visibility="gone" />
     </FrameLayout>
 </LinearLayout>

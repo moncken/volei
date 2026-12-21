@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O cartão da frente sai para o lado, girando, e some atrás da pilha. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="340"
+    android:interpolator="@android:anim/accelerate_interpolator">
+    <rotate android:fromDegrees="0" android:toDegrees="18" android:pivotX="50%" android:pivotY="50%" />
+    <translate android:fromXDelta="0%" android:toXDelta="110%" android:fromYDelta="0%" android:toYDelta="-8%" />
+    <alpha android:fromAlpha="1" android:toAlpha="0" />
+</set>

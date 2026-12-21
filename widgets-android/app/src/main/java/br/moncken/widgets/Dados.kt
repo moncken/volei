@@ -40,6 +40,9 @@ object Prefs {
     fun posicao(ctx: Context, tipo: String): Int = p(ctx).getInt("pos_$tipo", 0)
     fun setPosicao(ctx: Context, tipo: String, pos: Int) = p(ctx).edit().putInt("pos_$tipo", pos).apply()
 
+    fun slot(ctx: Context, tipo: String): Int = p(ctx).getInt("slot_$tipo", 0)
+    fun setSlot(ctx: Context, tipo: String, slot: Int) = p(ctx).edit().putInt("slot_$tipo", slot).apply()
+
     fun virada(ctx: Context): Int = p(ctx).getInt("virada", -1)
     fun setVirada(ctx: Context, item: Int) = p(ctx).edit().putInt("virada", item).apply()
 
