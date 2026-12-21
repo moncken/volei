@@ -1,61 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Modo "deslizar": StackView do Android, o único widget que aceita gesto (para cima/baixo). -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Modo "deslizar": só a pilha (StackView, o único widget que aceita gesto: para cima/baixo). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:padding="4dp">
-    <LinearLayout
+    <StackView
+        android:id="@+id/stack"
         android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/fraunces_italic"
-            android:shadowColor="#59000000"
-            android:shadowDy="1"
-            android:shadowRadius="8"
-            android:text="@string/widget_news"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp" />
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_weight="1"
-            android:fontFamily="@font/manrope_bold"
-            android:gravity="end"
-            android:shadowColor="#59000000"
-            android:shadowDy="1"
-            android:shadowRadius="8"
-            android:text="deslize ↕ · toque: abrir"
-            android:textColor="#D9FFFFFF"
-            android:textSize="12sp" />
-    </LinearLayout>
-    <FrameLayout
+        android:layout_height="match_parent"
+        android:loopViews="true" />
+    <TextView
+        android:id="@+id/empty"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-        <StackView
-            android:id="@+id/stack"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:loopViews="true" />
-        <TextView
-            android:id="@+id/empty"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fontFamily="@font/manrope_bold"
-            android:gravity="center"
-            android:shadowColor="#59000000"
-            android:shadowDy="1"
-            android:shadowRadius="8"
-            android:text="Buscando as boas notícias de hoje…"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp" />
-    </FrameLayout>
-</LinearLayout>
+        android:layout_height="match_parent"
+        android:fontFamily="@font/manrope_bold"
+        android:gravity="center"
+        android:shadowColor="#59000000"
+        android:shadowDy="1"
+        android:shadowRadius="8"
+        android:text="Buscando as boas notícias de hoje…"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp" />
+</FrameLayout>

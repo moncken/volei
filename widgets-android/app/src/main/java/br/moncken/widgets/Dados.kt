@@ -5,7 +5,7 @@ import org.json.JSONArray
 import java.time.LocalDate
 
 /** Uma curiosidade: o fato e o porquê. */
-data class Curio(val fato: String, val porque: String)
+data class Curio(val fato: String, val porque: String, val categoria: String = "")
 
 object Curiosidades {
     @Volatile private var cache: List<Curio>? = null
@@ -16,7 +16,7 @@ object Curiosidades {
             val arr = JSONArray(txt)
             List(arr.length()) { i ->
                 val o = arr.getJSONObject(i)
-                Curio(o.getString("f"), o.getString("w"))
+                Curio(o.getString("f"), o.getString("w"), o.optString("c"))
             }.also { cache = it }
         }
     }

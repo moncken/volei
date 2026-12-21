@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O cartão vem desenhado como imagem (Arte.kt). minWidth/minHeight grandes fazem ele ocupar
+     todo o espaço: se for menor, o StackView do Android espalha a pilha em escada.
+     As três variações só mudam a inclinação. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:minWidth="2000dp"
+    android:minHeight="2000dp">
+    <ImageView
+        android:id="@+id/card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:minWidth="2000dp"
+        android:minHeight="2000dp"
+        android:rotation="-0.7"
+        android:scaleType="fitXY" />
+</FrameLayout>

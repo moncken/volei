@@ -7,7 +7,7 @@ Dois widgets para a tela inicial, feitos para o Galaxy S24+ (One UI), Android 8 
 
 Dois modos, escolhidos no app:
 
-- **Deslizar (padrão):** deslize o cartão da frente para cima ou para baixo. Usa o StackView do Android, o único componente de widget que aceita gesto; os cartões de trás aparecem só como bordas coloridas, como no protótipo. Os cartões precisam ocupar todo o espaço (minWidth/minHeight grandes em `item_*_swipe_N.xml`): se forem menores que a área, o Android espalha a pilha em escada. `PilhaTest` desenha a pilha real em `build/visual/pilha_*.png`.
+- **Deslizar (padrão):** deslize o cartão da frente para cima ou para baixo. Usa o StackView do Android, o único componente de widget que aceita gesto; os cartões de trás aparecem só como bordas coloridas, como no protótipo. Cada cartão é uma imagem desenhada em `Arte.kt` (o launcher da Samsung ignora fontes próprias em widgets), com ícone da categoria, rótulo, botão e contador. Os cartões precisam ocupar todo o espaço (minWidth/minHeight grandes em `item_cartao_N.xml`): se forem menores que a área, o Android espalha a pilha em escada. `PilhaTest` desenha a pilha real em `build/visual/pilha_*.png`.
 - **Tocar:** cartões tortos como no protótipo, com animação ao passar, mas só por toque (botão › ou cartões de trás). Widgets não aceitam arrastar nesse desenho.
 
 As notícias são buscadas pelo próprio app, no celular, a cada 4 horas (WorkManager), com internet. As 3 escolhidas ficam fixas até o dia seguinte.

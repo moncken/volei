@@ -11,7 +11,7 @@ import android.widget.RemoteViewsService
 
 /**
  * Modo "deslizar": usa o StackView do Android, o único componente de widget que aceita gesto
- * (deslizar o cartão para cima ou para baixo). O desenho da pilha em cascata é do sistema.
+ * (deslizar o cartão para cima ou para baixo). Os cartões são imagens desenhadas por Arte.
  * O modo "tocar" (Curio/NewsWidget.montarTocar) tem o visual do protótipo, mas só passa por toque.
  */
 object Modo {
@@ -60,14 +60,36 @@ object Deslizar {
     }
 }
 
+/** Monta o cartão da pilha: uma imagem desenhada por Arte, numa das três inclinações. */
+object ItemPilha {
+    val LAYOUTS = intArrayOf(R.layout.item_cartao_0, R.layout.item_cartao_1, R.layout.item_cartao_2)
+
+    fun curio(ctx: Context, t: Arte.Tamanho, idx: Int, c: Curio, porque: Boolean) =
+        RemoteViews(ctx.packageName, LAYOUTS[idx % 3]).apply {
+            val img = if (porque) Arte.cartao(ctx, t, Arte.cor(idx), "Por quê?", null, c.porque, Arte.Texto.CORPO, null, "Voltar")
+            else Arte.cartao(ctx, t, Arte.cor(idx), c.categoria.ifBlank { "Curiosidade" }, null, c.fato, Arte.Texto.TITULO, null, "Por quê")
+            setImageViewBitmap(R.id.card, img)
+            setContentDescription(R.id.card, if (porque) c.porque else c.fato)
+        }
+
+    fun noticia(ctx: Context, t: Arte.Tamanho, pos: Int, total: Int, n: Noticia) =
+        RemoteViews(ctx.packageName, LAYOUTS[pos % 3]).apply {
+            setImageViewBitmap(R.id.card, Arte.cartao(ctx, t, Arte.cor(NewsWidget.CORES[pos % 3]),
+                n.tema, "${pos + 1} / $total", n.titulo, Arte.Texto.TITULO, n.fonte, "Ler"))
+            setContentDescription(R.id.card, n.titulo)
+        }
+}
+
 class CurioPilhaService : RemoteViewsService() {
-    companion object { val LAYOUTS = intArrayOf(R.layout.item_curio_swipe_0, R.layout.item_curio_swipe_1, R.layout.item_curio_swipe_2) }
     override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = object : RemoteViewsFactory {
         val ctx: Context = applicationContext
+        val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
         var lista: List<Curio> = emptyList(); var inicio = 0; var virada = -1
+        var tam = Arte.deDp(ctx, 300f, 200f)
         override fun onCreate() {}
         override fun onDataSetChanged() {
             lista = Curiosidades.todas(ctx); inicio = Curiosidades.inicioDoDia(lista.size); virada = Prefs.virada(ctx)
+            tam = Arte.tamanho(ctx, id)
         }
         override fun onDestroy() {}
         override fun getCount() = lista.size
@@ -77,14 +99,7 @@ class CurioPilhaService : RemoteViewsService() {
         override fun getLoadingView(): RemoteViews? = null
         override fun getViewAt(pos: Int): RemoteViews {
             val idx = (inicio + pos) % lista.size
-            val c = lista[idx]
-            val porque = idx == virada
-            return RemoteViews(ctx.packageName, LAYOUTS[idx % 3]).apply {
-                setInt(R.id.card, "setBackgroundResource", Paleta.cartao(idx))
-                setTextViewText(R.id.fact, c.fato)
-                setTextViewText(R.id.why, c.porque)
-                setViewVisibility(R.id.fact, if (porque) View.GONE else View.VISIBLE)
-                setViewVisibility(R.id.back, if (porque) View.VISIBLE else View.GONE)
+            return ItemPilha.curio(ctx, tam, idx, lista[idx], idx == virada).apply {
                 setOnClickFillInIntent(R.id.card, Intent().putExtra(Deslizar.EXTRA_ITEM, idx))
             }
         }
@@ -92,28 +107,22 @@ class CurioPilhaService : RemoteViewsService() {
 }
 
 class NewsPilhaService : RemoteViewsService() {
-    companion object { val LAYOUTS = intArrayOf(R.layout.item_news_swipe_0, R.layout.item_news_swipe_1, R.layout.item_news_swipe_2) }
     override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = object : RemoteViewsFactory {
         val ctx: Context = applicationContext
+        val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
         var lista: List<Noticia> = emptyList()
+        var tam = Arte.deDp(ctx, 300f, 200f)
         override fun onCreate() {}
-        override fun onDataSetChanged() { lista = Noticias.salvas(ctx) }
+        override fun onDataSetChanged() { lista = Noticias.salvas(ctx); tam = Arte.tamanho(ctx, id) }
         override fun onDestroy() {}
         override fun getCount() = lista.size
         override fun getViewTypeCount() = 3
         override fun getItemId(pos: Int) = pos.toLong()
         override fun hasStableIds() = true
         override fun getLoadingView(): RemoteViews? = null
-        override fun getViewAt(pos: Int): RemoteViews {
-            val n = lista[pos]
-            return RemoteViews(ctx.packageName, LAYOUTS[pos % 3]).apply {
-                setInt(R.id.card, "setBackgroundResource", Paleta.cartao(NewsWidget.CORES[pos % 3]))
-                setTextViewText(R.id.title, n.titulo)
-                setTextViewText(R.id.source, "${n.tema} · ${n.fonte}")
-                val abrir = Intent().setData(Uri.parse(n.link))
-                setOnClickFillInIntent(R.id.card, abrir)
-                setOnClickFillInIntent(R.id.title, abrir)
+        override fun getViewAt(pos: Int): RemoteViews =
+            ItemPilha.noticia(ctx, tam, pos, lista.size, lista[pos]).apply {
+                setOnClickFillInIntent(R.id.card, Intent().setData(Uri.parse(lista[pos].link)))
             }
-        }
     }
 }

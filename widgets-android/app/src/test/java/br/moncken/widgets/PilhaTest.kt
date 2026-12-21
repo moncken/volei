@@ -28,7 +28,8 @@ class PilhaTest {
     private val ctx: Context = ApplicationProvider.getApplicationContext()
     private fun dp(v: Int) = (v * ctx.resources.displayMetrics.density).toInt()
 
-    private fun desenhar(nome: String, alturaDp: Int, porque: Boolean, noticia: Boolean) {
+    private fun desenhar(nome: String, larguraDp: Int, alturaDp: Int, porque: Boolean, noticia: Boolean) {
+        val tam = Arte.deDp(ctx, larguraDp * 0.9f, alturaDp * 0.9f)
         // Os mais longos primeiro: o pior caso para caber no cartão da frente.
         val todas = Curiosidades.todas(ctx).sortedByDescending { if (porque) it.porque.length else it.fato.length }
         noticiasExemplo(ctx); val noticias = Noticias.salvas(ctx)
@@ -40,28 +41,18 @@ class PilhaTest {
             override fun getViewTypeCount() = 3
             override fun getItemViewType(p: Int) = p % 3
             override fun getView(p: Int, v: View?, parent: ViewGroup): View {
-                val rv = if (noticia) RemoteViews(ctx.packageName, NewsPilhaService.LAYOUTS[p % 3]).apply {
-                    val n = noticias[p % noticias.size]
-                    setInt(R.id.card, "setBackgroundResource", Paleta.cartao(NewsWidget.CORES[p % 3]))
-                    setTextViewText(R.id.title, n.titulo)
-                    setTextViewText(R.id.source, "${n.tema} · ${n.fonte}")
-                } else RemoteViews(ctx.packageName, CurioPilhaService.LAYOUTS[p % 3]).apply {
-                    setInt(R.id.card, "setBackgroundResource", Paleta.cartao(p))
-                    setTextViewText(R.id.fact, todas[p].fato)
-                    setTextViewText(R.id.why, todas[p].porque)
-                    setViewVisibility(R.id.fact, if (porque) View.GONE else View.VISIBLE)
-                    setViewVisibility(R.id.back, if (porque) View.VISIBLE else View.GONE)
-                }
+                val rv = if (noticia) ItemPilha.noticia(ctx, tam, p % 3, 3, noticias[p % noticias.size])
+                else ItemPilha.curio(ctx, tam, p, todas[p], porque)
                 return rv.apply(ctx, parent)
             }
         }
         val tela = FrameLayout(ctx).apply {
             setBackgroundColor(Color.parseColor("#2A2468"))
             setPadding(dp(16), dp(20), dp(16), dp(20))
-            addView(stack, FrameLayout.LayoutParams(dp(372), dp(alturaDp)))
+            addView(stack, FrameLayout.LayoutParams(dp(larguraDp), dp(alturaDp)))
         }
         repeat(3) {
-            tela.measure(View.MeasureSpec.makeMeasureSpec(dp(404), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(dp(alturaDp + 40), View.MeasureSpec.EXACTLY))
+            tela.measure(View.MeasureSpec.makeMeasureSpec(dp(larguraDp + 32), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(dp(alturaDp + 40), View.MeasureSpec.EXACTLY))
             tela.layout(0, 0, tela.measuredWidth, tela.measuredHeight)
             ShadowLooper.idleMainLooper()
         }
@@ -71,8 +62,9 @@ class PilhaTest {
         FileOutputStream(File(out, "$nome.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    @Test fun curio3() = desenhar("pilha_curio_3", 236, false, false)
-    @Test fun porque3() = desenhar("pilha_porque_3", 236, true, false)
-    @Test fun curio4() = desenhar("pilha_curio_4", 340, false, false)
-    @Test fun news3() = desenhar("pilha_news_3", 236, false, true)
+    // No S24+ o widget 4×3 da foto tem ~250×200dp.
+    @Test fun curio() = desenhar("pilha_curio", 242, 192, false, false)
+    @Test fun porque() = desenhar("pilha_porque", 242, 192, true, false)
+    @Test fun news() = desenhar("pilha_news", 242, 192, false, true)
+    @Test fun curioGrande() = desenhar("pilha_curio_grande", 372, 236, false, false)
 }

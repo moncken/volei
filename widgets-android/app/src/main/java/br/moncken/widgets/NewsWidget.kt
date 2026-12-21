@@ -20,6 +20,11 @@ class NewsWidget : AppWidgetProvider() {
         Agenda.garantir(ctx)
     }
 
+    /** Ao redimensionar, redesenha os cartões no tamanho novo. */
+    override fun onAppWidgetOptionsChanged(ctx: Context, mgr: AppWidgetManager, id: Int, op: android.os.Bundle) {
+        if (Modo.deslizar(ctx)) Deslizar.recarregar(ctx, intArrayOf(id))
+    }
+
     override fun onReceive(ctx: Context, intent: Intent) {
         super.onReceive(ctx, intent)
         if (intent.action == ACAO_PROXIMA) {

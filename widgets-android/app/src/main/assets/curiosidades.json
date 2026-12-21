@@ -1,602 +1,752 @@
 [
-{
-"f": "O mel nunca estraga: potes de 3 mil anos foram achados comestíveis no Egito.",
-"w": "Tem pouquíssima água, é ácido e as abelhas adicionam uma enzima que gera peróxido de hidrogênio. Nenhum micróbio consegue crescer ali."
-},
-{
-"f": "Polvos têm três corações e sangue azul.",
-"w": "Dois corações bombeiam o sangue pelas brânquias e um para o corpo. O sangue é azul porque leva oxigênio com hemocianina, uma proteína à base de cobre."
-},
-{
-"f": "Em Vênus, um dia dura mais que um ano inteiro.",
-"w": "Vênus gira devagar: leva 243 dias terrestres para dar uma volta em si mesmo, mas só 225 para dar a volta no Sol."
-},
-{
-"f": "Flamingos nascem cinzentos e ficam cor-de-rosa pelo que comem.",
-"w": "Algas e pequenos crustáceos da dieta têm carotenoides, pigmentos que o corpo da ave deposita nas penas."
-},
-{
-"f": "A Torre Eiffel fica até 15 cm mais alta no verão.",
-"w": "O ferro se dilata com o calor. Nos dias quentes, as peças se alongam um pouco e a torre inteira cresce."
-},
-{
-"f": "Bananas são levemente radioativas.",
-"w": "São ricas em potássio, e uma fração minúscula do potássio natural é o isótopo radioativo potássio-40. A dose é inofensiva."
-},
-{
-"f": "Tubarões existem há mais tempo que as árvores.",
-"w": "Os primeiros tubarões surgiram há mais de 400 milhões de anos. As primeiras árvores de verdade apareceram há cerca de 385 milhões."
-},
-{
-"f": "Coalas têm impressões digitais quase iguais às humanas.",
-"w": "É evolução convergente: os dois precisam agarrar coisas com precisão, e sulcos na pele dos dedos ajudam na aderência e no tato."
-},
-{
-"f": "Um raio é cerca de cinco vezes mais quente que a superfície do Sol.",
-"w": "O canal de um raio chega a uns 30 mil °C em frações de segundo. A superfície do Sol fica perto de 5.500 °C."
-},
-{
-"f": "O esmalte dos dentes é o material mais duro do corpo humano.",
-"w": "É feito quase só de minerais, principalmente hidroxiapatita, em cristais bem compactados. Por isso resiste à mastigação por décadas."
-},
-{
-"f": "Lontras-marinhas dão as mãos para dormir.",
-"w": "Elas dormem boiando no mar. Segurar a pata da vizinha, ou se enrolar em algas, evita que a correnteza separe o grupo."
-},
-{
-"f": "A Lua se afasta da Terra cerca de 3,8 cm por ano.",
-"w": "As marés causadas pela Lua freiam a rotação da Terra, e essa energia é transferida para a órbita lunar, que vai se alargando."
-},
-{
-"f": "Estrelas-do-mar não têm cérebro nem sangue.",
-"w": "Têm um anel de nervos espalhado pelo corpo e usam água do mar, bombeada por canais internos, para levar nutrientes e se mover."
-},
-{
-"f": "O coração de uma baleia-azul pesa quase 200 kg.",
-"w": "Precisa bombear sangue por um corpo de até 30 metros. Um coração medido no Canadá, em 2014, pesava cerca de 180 kg."
-},
-{
-"f": "Abelhas explicam onde fica a comida dançando.",
-"w": "Na dança do requebrado, o ângulo em relação ao Sol indica a direção, e a duração do requebrado indica a distância até as flores."
-},
-{
-"f": "No tempo dos dinossauros, o dia tinha cerca de 23 horas e meia.",
-"w": "O atrito das marés vem freando a rotação da Terra há bilhões de anos. Conchas fósseis com anéis diários mostram dias mais curtos."
-},
-{
-"f": "Corvos reconhecem rostos humanos e lembram deles por anos.",
-"w": "Em um estudo nos EUA, pesquisadores com uma máscara capturaram corvos. Anos depois, os pássaros ainda atacavam quem usava a mesma máscara."
-},
-{
-"f": "A cor magenta não existe no arco-íris.",
-"w": "Não há uma luz de cor magenta. O cérebro cria essa cor quando os olhos recebem vermelho e azul juntos, sem o verde do meio."
-},
-{
-"f": "Girassóis jovens seguem o Sol, mas os adultos ficam virados para o leste.",
-"w": "Um relógio interno faz o caule crescer de um lado e do outro. Adulto, voltado ao leste, ele esquenta de manhã e atrai mais abelhas."
-},
-{
-"f": "O Monte Everest ainda está crescendo.",
-"w": "A placa tectônica da Índia continua empurrando a da Ásia, erguendo o Himalaia alguns milímetros por ano."
-},
-{
-"f": "No espaço não existe som.",
-"w": "O som é uma vibração que precisa de um meio, como ar ou água, para viajar. No vácuo não há nada para vibrar."
-},
-{
-"f": "O olho do avestruz é maior que o seu cérebro.",
-"w": "Cada olho tem cerca de 5 cm, o maior de qualquer animal terrestre. Enxergar predadores de longe vale mais que um cérebro grande."
-},
-{
-"f": "No cavalo-marinho, quem fica grávido é o macho.",
-"w": "A fêmea deposita os ovos numa bolsa na barriga do macho, que os fertiliza, nutre e depois expulsa os filhotes já formados."
-},
-{
-"f": "Não dá para ver a Muralha da China do espaço a olho nu.",
-"w": "Ela é muito longa, mas tem só alguns metros de largura e a cor parecida com o terreno. Astronautas confirmaram que não a enxergam."
-},
-{
-"f": "O Brasil tem a maior biodiversidade do planeta.",
-"w": "Amazônia, Mata Atlântica, Cerrado, Caatinga, Pantanal e Pampa somam algo como 15% a 20% de todas as espécies conhecidas."
-},
-{
-"f": "O Pantanal é a maior planície alagável tropical do mundo.",
-"w": "Na época das chuvas, os rios transbordam numa área enorme e quase plana. A água vai e volta, criando um mosaico de habitats."
-},
-{
-"f": "Nenhuma ponte cruza o rio Amazonas.",
-"w": "O rio é largo, muda de margem com as cheias e corre por áreas pouco povoadas. Balsas e barcos fazem o trabalho das pontes."
-},
-{
-"f": "As Cataratas do Iguaçu têm cerca de 275 quedas-d'água.",
-"w": "O rio Iguaçu despenca sobre degraus de rocha vulcânica em forma de ferradura, e a água se divide em centenas de saltos."
-},
-{
-"f": "A Lua tem terremotos.",
-"w": "Sismógrafos deixados pelas missões Apollo registraram tremores lunares, causados pelas marés da Terra, por impactos e pelo encolhimento da Lua."
-},
-{
-"f": "O corpo humano tem cerca de 37 trilhões de células.",
-"w": "A estimativa vem da soma de cada tecido e órgão. A maior parte são hemácias, as células vermelhas do sangue."
-},
-{
-"f": "Você carrega quase tantas bactérias quanto células próprias.",
-"w": "Estimativas recentes falam em cerca de 38 trilhões de bactérias, a maioria no intestino, onde ajudam a digerir e a proteger o corpo."
-},
-{
-"f": "Bebês nascem com cerca de 300 ossos; adultos têm 206.",
-"w": "Muitos ossos do bebê, como os do crânio, são separados para facilitar o parto e o crescimento. Com os anos, eles se fundem."
-},
-{
-"f": "Gatos não sentem o gosto doce.",
-"w": "O gene que forma o receptor de doce está quebrado nos felinos. Como só comem carne, nunca precisaram dele."
-},
-{
-"f": "O olfato de um cão é dezenas de milhares de vezes mais sensível que o nosso.",
-"w": "Cães têm cerca de 300 milhões de receptores olfativos, contra uns 6 milhões nossos, e uma área do cérebro bem maior para cheiros."
-},
-{
-"f": "Pinguins têm joelhos.",
-"w": "Eles ficam escondidos sob as penas e a gordura. A perna dobrada fica dentro do corpo, por isso o pinguim parece andar com as coxas coladas."
-},
-{
-"f": "Elefantes adultos não conseguem pular.",
-"w": "Os ossos das pernas apontam para baixo, como colunas, para sustentar o peso. Falta a flexão que dá impulso a um salto."
-},
-{
-"f": "Golfinhos dormem com metade do cérebro de cada vez.",
-"w": "Eles precisam subir para respirar e vigiar predadores. Enquanto um hemisfério descansa, o outro mantém o animal alerta."
-},
-{
-"f": "Uma colher de chá de estrela de nêutrons pesaria bilhões de toneladas.",
-"w": "Nessas estrelas mortas, a gravidade esmaga os átomos e os nêutrons ficam colados uns nos outros, sem espaço vazio."
-},
-{
-"f": "A luz do Sol leva cerca de 8 minutos e 20 segundos para chegar até nós.",
-"w": "O Sol está a uns 150 milhões de km. Mesmo a 300 mil km por segundo, a luz demora esse tempo. Você sempre vê o Sol do passado."
-},
-{
-"f": "Saturno flutuaria se existisse uma banheira grande o suficiente.",
-"w": "Ele é feito principalmente de hidrogênio e hélio, e sua densidade média é menor que a da água."
-},
-{
-"f": "A Grande Mancha Vermelha de Júpiter é uma tempestade maior que a Terra.",
-"w": "É um anticiclone gigante observado há mais de 150 anos. Sem superfície sólida para frear, a tempestade se mantém por séculos."
-},
-{
-"f": "Em Marte, o pôr do sol é azul.",
-"w": "A poeira fina de Marte espalha a luz azul na direção do Sol. No fim da tarde, forma-se um halo azulado em volta dele."
-},
-{
-"f": "Um ano em Netuno dura cerca de 165 anos terrestres.",
-"w": "Netuno está 30 vezes mais longe do Sol que a Terra e anda devagar na órbita. Desde que foi descoberto, em 1846, completou uma volta só."
-},
-{
-"f": "Há mais árvores na Terra do que estrelas na Via Láctea.",
-"w": "Estima-se que existam uns 3 trilhões de árvores. A nossa galáxia tem entre 100 e 400 bilhões de estrelas."
-},
-{
-"f": "O Everest caberia inteiro na Fossa das Marianas, com sobra.",
-"w": "O ponto mais fundo do oceano fica a quase 11 km. O Everest tem 8,8 km de altura, então ficaria mais de 2 km debaixo d'água."
-},
-{
-"f": "Só cerca de um quarto do fundo do mar foi mapeado em detalhe.",
-"w": "A água bloqueia os radares usados para mapear a terra. Navios precisam varrer o oceano com sonar, um trabalho lento e caro."
-},
-{
-"f": "O sal de cozinha é feito de um metal explosivo e um gás venenoso.",
-"w": "Sódio reage com violência na água e cloro é tóxico. Unidos, formam o cloreto de sódio, estável e essencial à vida."
-},
-{
-"f": "Diamante e grafite do lápis são feitos do mesmo elemento.",
-"w": "Os dois são carbono puro. No diamante, os átomos formam uma rede rígida em 3D; no grafite, camadas que deslizam."
-},
-{
-"f": "Vidro não escorre com o tempo.",
-"w": "Janelas antigas mais grossas embaixo vêm da forma como eram fabricadas, não do vidro derretendo. Ele é sólido em temperatura ambiente."
-},
-{
-"f": "O gelo boia, e isso salva a vida nos lagos.",
-"w": "A água se expande ao congelar e fica menos densa. O gelo forma uma tampa na superfície e a água embaixo continua líquida."
-},
-{
-"f": "Pimenta arde porque engana o sensor de calor da boca.",
-"w": "A capsaicina ativa o receptor TRPV1, o mesmo que detecta calor de verdade. O cérebro entende que a boca está queimando."
-},
-{
-"f": "Chocolate é tóxico para cães.",
-"w": "Ele contém teobromina, que os cães eliminam muito devagar. Em doses altas, ela acelera o coração e afeta o sistema nervoso."
-},
-{
-"f": "Para a botânica, a banana é uma baga, e o morango não.",
-"w": "Baga é um fruto que vem de um único ovário com sementes dentro. No morango, as 'sementes' de fora são os frutos verdadeiros."
-},
-{
-"f": "Amendoim não é uma castanha: é uma leguminosa.",
-"w": "Ele é parente do feijão e da ervilha. As vagens se formam debaixo da terra, depois que a flor se curva até o solo."
-},
-{
-"f": "O grão de café é a semente de uma frutinha vermelha.",
-"w": "O cafeeiro dá frutos parecidos com cerejas. Dentro de cada um há duas sementes, que são secas, torradas e moídas."
-},
-{
-"f": "O português é a língua mais falada do Hemisfério Sul.",
-"w": "O Brasil, com mais de 200 milhões de pessoas, fica quase todo abaixo da linha do Equador, assim como Angola e Moçambique."
-},
-{
-"f": "O Rio de Janeiro já foi a capital de todo o Império Português.",
-"w": "Fugindo de Napoleão, a família real veio para o Brasil em 1808. Até 1821, o reino foi governado do outro lado do Atlântico."
-},
-{
-"f": "Os vikings não usavam capacetes com chifres.",
-"w": "Nenhum capacete assim foi achado em sítios vikings. A imagem nasceu nos figurinos de óperas e pinturas do século XIX."
-},
-{
-"f": "Napoleão não era baixinho.",
-"w": "Ele media cerca de 1,69 m, altura normal para a época. A fama veio da confusão entre polegadas francesas e inglesas e da propaganda inimiga."
-},
-{
-"f": "Cleópatra viveu mais perto da chegada à Lua que da construção da Grande Pirâmide.",
-"w": "A pirâmide de Gizé foi erguida por volta de 2560 a.C. Cleópatra morreu em 30 a.C., e a Apollo 11 pousou em 1969."
-},
-{
-"f": "A Universidade de Oxford é mais antiga que o Império Asteca.",
-"w": "Já havia aulas em Oxford por volta de 1096. Tenochtitlán, a capital asteca, só foi fundada em 1325."
-},
-{
-"f": "Em 1947, uma mariposa de verdade travou um computador.",
-"w": "A equipe de Grace Hopper achou o inseto preso num relé do Harvard Mark II e colou no diário: 'primeiro caso real de bug encontrado'."
-},
-{
-"f": "O QR Code foi inventado para rastrear peças de carro.",
-"w": "A empresa japonesa Denso Wave o criou em 1994 para a linha de montagem da Toyota. Ele guarda muito mais dados que um código de barras."
-},
-{
-"f": "O símbolo @ se chama arroba por causa de uma antiga medida de peso.",
-"w": "Em português e espanhol, a arroba era uma unidade de uns 15 kg, e o símbolo era usado nos registros comerciais."
-},
-{
-"f": "A primeira fotografia da história levou horas para ser feita.",
-"w": "Por volta de 1826, Niépce usou uma placa com betume que endurecia com a luz. A exposição durou pelo menos oito horas."
-},
-{
-"f": "Um raio pode cair duas vezes no mesmo lugar.",
-"w": "Na verdade, prefere: pontos altos e condutores atraem descargas. O Empire State, em Nova York, leva dezenas de raios por ano."
-},
-{
-"f": "Da Terra, sempre vemos a mesma face da Lua.",
-"w": "A Lua leva o mesmo tempo para girar em torno de si e para dar a volta na Terra. É o chamado acoplamento de maré."
-},
-{
-"f": "Uma nuvem comum pesa centenas de toneladas.",
-"w": "Uma nuvem de 1 km³ tem cerca de 500 toneladas de gotinhas de água. Ela flutua porque as gotas são minúsculas e o ar sobe por baixo."
-},
-{
-"f": "Todo arco-íris é, na verdade, um círculo completo.",
-"w": "A luz volta das gotas num ângulo fixo de cerca de 42°. Do chão, o horizonte corta metade; de um avião, dá para ver o círculo inteiro."
-},
-{
-"f": "O céu é azul porque o ar espalha mais a luz azul.",
-"w": "As moléculas do ar desviam muito mais as ondas curtas, como o azul, do que as longas, como o vermelho. É o espalhamento de Rayleigh."
-},
-{
-"f": "O mar é salgado por causa das rochas.",
-"w": "A chuva desgasta as rochas e os rios levam os minerais até o mar. A água evapora, mas o sal fica e se acumula há milhões de anos."
-},
-{
-"f": "O maior deserto do mundo é gelado: a Antártida.",
-"w": "Deserto é onde quase não chove. O interior da Antártida recebe menos precipitação por ano que muitas partes do Saara."
-},
-{
-"f": "A Austrália é mais larga que a Lua.",
-"w": "De leste a oeste, a Austrália tem cerca de 4 mil km. O diâmetro da Lua é de uns 3.474 km."
-},
-{
-"f": "A França é o país com mais fusos horários: 12.",
-"w": "Contando seus territórios espalhados pelo mundo, como Polinésia, Guiana Francesa e Reunião, a França cobre 12 fusos."
-},
-{
-"f": "O Saara já foi verde, com lagos e girafas.",
-"w": "Entre 11 mil e 5 mil anos atrás, uma variação da órbita da Terra fortaleceu as monções africanas e levou chuva ao deserto."
-},
-{
-"f": "A Nova Zelândia não tem cobras nativas.",
-"w": "As ilhas se separaram dos continentes há dezenas de milhões de anos, e as cobras nunca chegaram lá pelo mar."
-},
-{
-"f": "A pele é o maior órgão do corpo humano.",
-"w": "Num adulto, ela cobre quase 2 m² e pesa alguns quilos. Protege, regula a temperatura e sente toque, dor e calor."
-},
-{
-"f": "O fígado consegue crescer de novo.",
-"w": "Mesmo depois de perder boa parte do tecido, as células restantes se multiplicam até o órgão voltar quase ao tamanho original."
-},
-{
-"f": "O corpo humano brilha, mas fraco demais para enxergarmos.",
-"w": "Reações químicas nas células emitem uma luz mil vezes mais fraca do que nossos olhos percebem. Câmeras ultrassensíveis já a registraram."
-},
-{
-"f": "O arrepio é uma herança de ancestrais peludos.",
-"w": "Pequenos músculos erguem os pelos no frio ou no susto. Num animal peludo, isso aquece ou faz parecer maior. Em nós, sobrou o arrepio."
-},
-{
-"f": "Você é um pouco mais alto de manhã.",
-"w": "Durante o dia, o peso do corpo comprime os discos entre as vértebras. Deitado à noite, eles se recuperam e você ganha cerca de 1 cm."
-},
-{
-"f": "Polvos sentem o gosto com os braços.",
-"w": "As ventosas têm receptores químicos. Ao tocar algo, o polvo já sabe se é comida, e boa parte dos seus neurônios fica nos próprios braços."
-},
-{
-"f": "Borboletas sentem o gosto com as patas.",
-"w": "Elas têm receptores de sabor nas patas. Pousando numa folha, a fêmea sabe se ali é um bom lugar para botar os ovos."
-},
-{
-"f": "Tardígrados já sobreviveram ao vácuo do espaço.",
-"w": "Em 2007, foram levados para fora de um satélite. Eles se desidratam e entram em animação suspensa, voltando à vida com água."
-},
-{
-"f": "Existe uma água-viva que consegue rejuvenescer.",
-"w": "A Turritopsis dohrnii, quando ferida ou velha, pode voltar à fase de pólipo e recomeçar o ciclo de vida, repetidas vezes."
-},
-{
-"f": "Beija-flores conseguem voar para trás.",
-"w": "As asas giram no ombro e batem em forma de oito, gerando força nas duas direções. Assim eles pairam, sobem e recuam."
-},
-{
-"f": "A capivara é o maior roedor do mundo.",
-"w": "Um adulto pode passar de 60 kg. Ela vive perto da água, nada muito bem e consegue ficar alguns minutos submersa."
-},
-{
-"f": "O boto-cor-de-rosa nasce cinza e fica rosado com o tempo.",
-"w": "A cor vem de cicatrizes de brigas e brincadeiras e de vasos sanguíneos perto da pele. Machos costumam ser mais rosados."
-},
-{
-"f": "O tucano usa o bico como ar-condicionado.",
-"w": "O bico é cheio de vasos sanguíneos. No calor, o sangue passa por ali e solta calor; no frio, o fluxo diminui para guardar calor."
-},
-{
-"f": "O pirarucu respira ar e precisa subir à superfície.",
-"w": "Ele tem uma bexiga natatória que funciona como pulmão. Assim sobrevive em águas pobres em oxigênio da Amazônia."
-},
-{
-"f": "Formigas-cortadeiras são agricultoras.",
-"w": "Elas não comem as folhas que carregam. Usam-nas para cultivar um fungo dentro do formigueiro, que é o seu alimento."
-},
-{
-"f": "A luz do vaga-lume quase não produz calor.",
-"w": "Ela vem de uma reação química entre luciferina e oxigênio. Quase toda a energia vira luz, ao contrário de uma lâmpada comum."
-},
-{
-"f": "Cada zebra tem um padrão de listras único.",
-"w": "As listras funcionam como impressões digitais. Pesquisas indicam que elas confundem moscas, que têm dificuldade de pousar."
-},
-{
-"f": "A girafa tem o mesmo número de vértebras no pescoço que nós: sete.",
-"w": "Quase todos os mamíferos têm sete vértebras cervicais. Na girafa, cada uma pode passar de 25 cm."
-},
-{
-"f": "Corujas não giram a cabeça 360°.",
-"w": "Elas chegam a cerca de 270°. Têm vértebras extras e vasos sanguíneos especiais que mantêm o sangue fluindo no giro."
-},
-{
-"f": "Morcegos não são cegos.",
-"w": "Todos enxergam, e muitos enxergam bem. Vários também usam a ecolocalização, emitindo sons e ouvindo o eco para caçar no escuro."
-},
-{
-"f": "Avestruzes não enterram a cabeça na areia.",
-"w": "O mito vem de quando eles abaixam a cabeça até o ninho, um buraco no chão, para virar os ovos. De longe, parece que a cabeça sumiu."
-},
-{
-"f": "A corcova do camelo guarda gordura, não água.",
-"w": "A gordura concentrada serve de reserva de energia e deixa o resto do corpo mais fresco. A água fica guardada no sangue e nos tecidos."
-},
-{
-"f": "O focinho de cada cachorro tem um desenho único.",
-"w": "As dobras e ranhuras do nariz canino são únicas, como uma impressão digital, e podem ser usadas para identificar o animal."
-},
-{
-"f": "A galinha é parente viva do tiranossauro.",
-"w": "As aves descendem de dinossauros terópodes, o mesmo grupo do T. rex. Proteínas fósseis de T. rex lembram as das aves atuais."
-},
-{
-"f": "O maior ser vivo do mundo é um fungo.",
-"w": "Um único fungo Armillaria, no Oregon (EUA), se espalha por quase 10 km² debaixo da terra e pode ter milhares de anos."
-},
-{
-"f": "Raízes de árvores trocam nutrientes por redes de fungos.",
-"w": "Fungos se ligam às raízes e formam redes subterrâneas. Por elas, árvores trocam açúcares, água e nutrientes com os fungos e entre si."
-},
-{
-"f": "Batata e tomate são da mesma família.",
-"w": "Os dois são solanáceas, parentes também da berinjela e da pimenta. Dá até para enxertar um no outro e colher os dois."
-},
-{
-"f": "A baunilha vem de uma orquídea.",
-"w": "É a vagem de uma orquídea do México. Fora de lá, as flores precisam ser polinizadas à mão, uma a uma, e por isso ela é tão cara."
-},
-{
-"f": "No caju, a fruta de verdade é a castanha.",
-"w": "A parte suculenta é o pedúnculo, que incha e vira um pseudofruto. O fruto botânico é a castanha pendurada embaixo."
-},
-{
-"f": "A palavra 'OK' nasceu de uma piada de 1839.",
-"w": "Jornais de Boston brincavam com abreviações erradas, e 'O.K.' vinha de 'oll korrect', um 'all correct' escrito errado de propósito."
-},
-{
-"f": "O velcro foi inspirado num carrapicho.",
-"w": "Em 1941, George de Mestral viu os carrapichos grudados no seu cachorro. No microscópio, achou ganchinhos que prendiam nos pelos."
-},
-{
-"f": "O micro-ondas foi descoberto quando um chocolate derreteu.",
-"w": "Em 1945, Percy Spencer trabalhava com radares e notou que a barra no seu bolso tinha derretido. As micro-ondas agitavam as moléculas."
-},
-{
-"f": "A penicilina foi descoberta por acaso.",
-"w": "Em 1928, Alexander Fleming viu que um mofo que contaminou uma placa matava as bactérias ao redor. Dali veio o primeiro antibiótico."
-},
-{
-"f": "O primeiro e-mail com @ foi enviado em 1971.",
-"w": "Ray Tomlinson escolheu o @ para separar o nome do usuário do computador, porque era um símbolo quase sem uso nos teclados."
-},
-{
-"f": "O ano bissexto existe porque a Terra demora 365 dias e quase 6 horas.",
-"w": "A volta ao Sol leva cerca de 365,24 dias. Somar um dia a cada quatro anos impede que o calendário se desloque das estações."
-},
-{
-"f": "Os algarismos que usamos vieram da Índia.",
-"w": "Matemáticos indianos criaram o sistema com o zero. Os árabes o levaram adiante, e Fibonacci o popularizou na Europa em 1202."
-},
-{
-"f": "Estalar os dedos não causa artrite.",
-"w": "O som vem de bolhas de gás se formando no líquido das articulações. Um médico estalou só uma das mãos por 60 anos e não viu diferença."
-},
-{
-"f": "A cebola faz chorar por causa de um gás.",
-"w": "Ao cortar, enzimas liberam um composto de enxofre que vira gás e irrita os olhos. As lágrimas são a defesa para lavar o irritante."
-},
-{
-"f": "A pipoca estoura por causa da água dentro do grão.",
-"w": "Cada grão tem um pouco de umidade. No calor, ela vira vapor, a pressão sobe até a casca romper e o amido se expande numa espuma."
-},
-{
-"f": "O cheiro de chuva tem nome: petricor.",
-"w": "Vem de óleos de plantas e da geosmina, produzida por bactérias do solo. As gotas jogam esses compostos no ar quando batem na terra seca."
-},
-{
-"f": "Astronautas veem cerca de 16 nasceres do sol por dia.",
-"w": "A Estação Espacial dá uma volta na Terra a cada 90 minutos, passando do dia para a noite várias vezes."
-},
-{
-"f": "As pegadas na Lua podem durar milhões de anos.",
-"w": "Lá não há vento nem chuva para apagá-las. Só impactos de pequenos meteoritos vão desgastando a poeira bem devagar."
-},
-{
-"f": "O Sol tem 99,8% de toda a massa do Sistema Solar.",
-"w": "Planetas, luas, asteroides e cometas, todos juntos, somam só uns 0,2%. A maior parte desse resto é Júpiter."
-},
-{
-"f": "Olhar as estrelas é olhar para o passado.",
-"w": "A luz leva tempo para viajar. A de uma estrela a 100 anos-luz saiu de lá há 100 anos; você vê a estrela como ela era."
-},
-{
-"f": "Existem vulcões que soltam gelo.",
-"w": "Em Encélado, lua de Saturno, jatos de vapor e cristais de gelo saem por rachaduras, vindos de um oceano escondido sob a crosta."
-},
-{
-"f": "Plutão é menor que a nossa Lua.",
-"w": "Plutão tem cerca de 2.377 km de diâmetro; a Lua, uns 3.474 km. Por isso, e pela órbita dividida, virou planeta-anão."
-},
-{
-"f": "A Amazônia cria seus próprios rios voadores.",
-"w": "As árvores liberam vapor que o vento leva em correntes pelo céu. Essa umidade vira chuva em outras regiões do Brasil."
-},
-{
-"f": "Salvador foi a capital do Brasil por mais de 200 anos.",
-"w": "Ela foi a sede do governo de 1549 a 1763. Depois, a capital passou para o Rio, por causa do ouro de Minas Gerais."
-},
-{
-"f": "Brasília foi construída em cerca de 41 meses.",
-"w": "As obras começaram no fim de 1956 e a cidade foi inaugurada em abril de 1960, com milhares de trabalhadores dia e noite."
-},
-{
-"f": "O nome Brasil vem de uma árvore.",
-"w": "O pau-brasil tinha um tom de vermelho cor de brasa, usado para tingir tecidos na Europa. A madeira deu nome ao país."
-},
-{
-"f": "Santos-Dumont ajudou a popularizar o relógio de pulso.",
-"w": "Ele pediu ao amigo Louis Cartier um relógio que pudesse ver sem soltar as mãos dos controles. O modelo Santos virou moda."
-},
-{
-"f": "O cérebro não sente dor.",
-"w": "O tecido cerebral não tem receptores de dor. Por isso, algumas cirurgias são feitas com o paciente acordado, conversando."
-},
-{
-"f": "A córnea não tem vasos sanguíneos.",
-"w": "Ela precisa ser transparente para a luz passar. Seu oxigênio vem direto do ar, dissolvido na lágrima."
-},
-{
-"f": "Ninguém consegue fazer cócegas em si mesmo.",
-"w": "O cerebelo prevê os seus próprios movimentos e avisa o cérebro, que diminui a reação. Sem surpresa, não há cócegas."
-},
-{
-"f": "O DNA de uma única célula, esticado, mede cerca de 2 metros.",
-"w": "Ele fica enrolado em proteínas e dobrado várias vezes, até caber num núcleo milhares de vezes menor que um milímetro."
-},
-{
-"f": "Dá para saber a que distância caiu um raio contando segundos.",
-"w": "A luz chega quase na hora, o som do trovão anda uns 340 m por segundo. A cada 3 segundos de espera, o raio está a cerca de 1 km."
-},
-{
-"f": "O Oceano Pacífico é maior que toda a terra firme do planeta junta.",
-"w": "Ele cobre cerca de 165 milhões de km². Somados, todos os continentes e ilhas ficam perto de 149 milhões."
-},
-{
-"f": "A água pode ferver e congelar ao mesmo tempo.",
-"w": "No chamado ponto triplo, com pressão e temperatura certas, gelo, água e vapor coexistem em equilíbrio."
-},
-{
-"f": "O hélio não deixa a voz mais aguda; muda o timbre.",
-"w": "As cordas vocais vibram igual. Mas o som anda mais rápido no hélio, e as ressonâncias da boca destacam frequências mais altas."
-},
-{
-"f": "Todo peixe-palhaço nasce macho.",
-"w": "Em cada grupo, a maior é a fêmea. Se ela some, o macho dominante muda de sexo e assume o lugar dela."
-},
-{
-"f": "Axolotes regeneram patas, coração e partes do cérebro.",
-"w": "As células no local da ferida voltam a um estado parecido com o de embrião e reconstroem o tecido perdido sem cicatriz."
-},
-{
-"f": "O pinguim-imperador macho choca o ovo nos pés por dois meses.",
-"w": "Ele equilibra o ovo sobre as patas, coberto por uma dobra de pele, no inverno antártico, sem comer, enquanto a fêmea vai ao mar."
-},
-{
-"f": "A lula-colossal tem os maiores olhos do reino animal.",
-"w": "Cada olho pode ter uns 27 cm. Olhos enormes ajudam a perceber o brilho fraco de predadores, como cachalotes, no mar profundo."
-},
-{
-"f": "O falcão-peregrino passa de 300 km/h num mergulho.",
-"w": "Ele dobra as asas e mergulha sobre a presa. É o animal mais rápido do mundo, com narinas adaptadas para respirar nessa velocidade."
-},
-{
-"f": "Golfinhos se chamam por 'nomes'.",
-"w": "Cada golfinho cria um assobio próprio. Os outros imitam esse assobio para chamá-lo, como se dissessem seu nome."
-},
-{
-"f": "A pele do urso-polar é preta.",
-"w": "E os pelos não são brancos: são transparentes e ocos. Eles espalham a luz, parecendo brancos, enquanto a pele escura absorve calor."
-},
-{
-"f": "O ornitorrinco é um mamífero que bota ovos.",
-"w": "Ele pertence aos monotremados, um grupo antigo. Também brilha em tons verde-azulados sob luz ultravioleta."
-},
-{
-"f": "Os incas registravam informações em nós de corda.",
-"w": "Os quipus eram cordões com nós de vários tipos e cores. Serviam para guardar números de censos, impostos e colheitas."
-},
-{
-"f": "A palavra vacina vem de 'vaca'.",
-"w": "Em 1796, Edward Jenner protegeu um menino da varíola usando material da varíola bovina. Em latim, vaca é 'vacca'."
-},
-{
-"f": "Os astecas usavam sementes de cacau como dinheiro.",
-"w": "O cacau era valioso e difícil de produzir. Registros da época listam quantas sementes custavam um coelho ou um peru."
-},
-{
-"f": "A pólvora foi inventada por alquimistas que buscavam a imortalidade.",
-"w": "No século IX, alquimistas chineses misturavam salitre, enxofre e carvão procurando um elixir. A mistura pegou fogo com força."
-},
-{
-"f": "O Cristo Redentor é atingido por raios várias vezes por ano.",
-"w": "Ele está no alto do Corcovado, a mais de 700 metros. Para-raios nos braços e na cabeça protegem a estátua."
-},
-{
-"f": "O maior vulcão do Sistema Solar fica em Marte.",
-"w": "O Monte Olimpo tem cerca de 22 km de altura. Sem placas tectônicas, a lava saiu sempre no mesmo ponto por milhões de anos."
-},
-{
-"f": "Um copo d'água tem mais moléculas do que há copos d'água nos oceanos.",
-"w": "Um copo tem cerca de 10 septilhões de moléculas. Os oceanos encheriam 'só' uns 10 sextilhões de copos, mil vezes menos."
-}
+ {
+  "f": "O mel nunca estraga: potes de 3 mil anos foram achados comestíveis no Egito.",
+  "w": "Tem pouquíssima água, é ácido e as abelhas adicionam uma enzima que gera peróxido de hidrogênio. Nenhum micróbio consegue crescer ali.",
+  "c": "Comida"
+ },
+ {
+  "f": "Polvos têm três corações e sangue azul.",
+  "w": "Dois corações bombeiam o sangue pelas brânquias e um para o corpo. O sangue é azul porque leva oxigênio com hemocianina, uma proteína à base de cobre.",
+  "c": "Animais"
+ },
+ {
+  "f": "Em Vênus, um dia dura mais que um ano inteiro.",
+  "w": "Vênus gira devagar: leva 243 dias terrestres para dar uma volta em si mesmo, mas só 225 para dar a volta no Sol.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Flamingos nascem cinzentos e ficam cor-de-rosa pelo que comem.",
+  "w": "Algas e pequenos crustáceos da dieta têm carotenoides, pigmentos que o corpo da ave deposita nas penas.",
+  "c": "Animais"
+ },
+ {
+  "f": "A Torre Eiffel fica até 15 cm mais alta no verão.",
+  "w": "O ferro se dilata com o calor. Nos dias quentes, as peças se alongam um pouco e a torre inteira cresce.",
+  "c": "Ciência"
+ },
+ {
+  "f": "Bananas são levemente radioativas.",
+  "w": "São ricas em potássio, e uma fração minúscula do potássio natural é o isótopo radioativo potássio-40. A dose é inofensiva.",
+  "c": "Ciência"
+ },
+ {
+  "f": "Tubarões existem há mais tempo que as árvores.",
+  "w": "Os primeiros tubarões surgiram há mais de 400 milhões de anos. As primeiras árvores de verdade apareceram há cerca de 385 milhões.",
+  "c": "Animais"
+ },
+ {
+  "f": "Coalas têm impressões digitais quase iguais às humanas.",
+  "w": "É evolução convergente: os dois precisam agarrar coisas com precisão, e sulcos na pele dos dedos ajudam na aderência e no tato.",
+  "c": "Animais"
+ },
+ {
+  "f": "Um raio é cerca de cinco vezes mais quente que a superfície do Sol.",
+  "w": "O canal de um raio chega a uns 30 mil °C em frações de segundo. A superfície do Sol fica perto de 5.500 °C.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "O esmalte dos dentes é o material mais duro do corpo humano.",
+  "w": "É feito quase só de minerais, principalmente hidroxiapatita, em cristais bem compactados. Por isso resiste à mastigação por décadas.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "Lontras-marinhas dão as mãos para dormir.",
+  "w": "Elas dormem boiando no mar. Segurar a pata da vizinha, ou se enrolar em algas, evita que a correnteza separe o grupo.",
+  "c": "Animais"
+ },
+ {
+  "f": "A Lua se afasta da Terra cerca de 3,8 cm por ano.",
+  "w": "As marés causadas pela Lua freiam a rotação da Terra, e essa energia é transferida para a órbita lunar, que vai se alargando.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Estrelas-do-mar não têm cérebro nem sangue.",
+  "w": "Têm um anel de nervos espalhado pelo corpo e usam água do mar, bombeada por canais internos, para levar nutrientes e se mover.",
+  "c": "Animais"
+ },
+ {
+  "f": "O coração de uma baleia-azul pesa quase 200 kg.",
+  "w": "Precisa bombear sangue por um corpo de até 30 metros. Um coração medido no Canadá, em 2014, pesava cerca de 180 kg.",
+  "c": "Animais"
+ },
+ {
+  "f": "Abelhas explicam onde fica a comida dançando.",
+  "w": "Na dança do requebrado, o ângulo em relação ao Sol indica a direção, e a duração do requebrado indica a distância até as flores.",
+  "c": "Animais"
+ },
+ {
+  "f": "No tempo dos dinossauros, o dia tinha cerca de 23 horas e meia.",
+  "w": "O atrito das marés vem freando a rotação da Terra há bilhões de anos. Conchas fósseis com anéis diários mostram dias mais curtos.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Corvos reconhecem rostos humanos e lembram deles por anos.",
+  "w": "Em um estudo nos EUA, pesquisadores com uma máscara capturaram corvos. Anos depois, os pássaros ainda atacavam quem usava a mesma máscara.",
+  "c": "Animais"
+ },
+ {
+  "f": "A cor magenta não existe no arco-íris.",
+  "w": "Não há uma luz de cor magenta. O cérebro cria essa cor quando os olhos recebem vermelho e azul juntos, sem o verde do meio.",
+  "c": "Ciência"
+ },
+ {
+  "f": "Girassóis jovens seguem o Sol, mas os adultos ficam virados para o leste.",
+  "w": "Um relógio interno faz o caule crescer de um lado e do outro. Adulto, voltado ao leste, ele esquenta de manhã e atrai mais abelhas.",
+  "c": "Plantas"
+ },
+ {
+  "f": "O Monte Everest ainda está crescendo.",
+  "w": "A placa tectônica da Índia continua empurrando a da Ásia, erguendo o Himalaia alguns milímetros por ano.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "No espaço não existe som.",
+  "w": "O som é uma vibração que precisa de um meio, como ar ou água, para viajar. No vácuo não há nada para vibrar.",
+  "c": "Espaço"
+ },
+ {
+  "f": "O olho do avestruz é maior que o seu cérebro.",
+  "w": "Cada olho tem cerca de 5 cm, o maior de qualquer animal terrestre. Enxergar predadores de longe vale mais que um cérebro grande.",
+  "c": "Animais"
+ },
+ {
+  "f": "No cavalo-marinho, quem fica grávido é o macho.",
+  "w": "A fêmea deposita os ovos numa bolsa na barriga do macho, que os fertiliza, nutre e depois expulsa os filhotes já formados.",
+  "c": "Animais"
+ },
+ {
+  "f": "Não dá para ver a Muralha da China do espaço a olho nu.",
+  "w": "Ela é muito longa, mas tem só alguns metros de largura e a cor parecida com o terreno. Astronautas confirmaram que não a enxergam.",
+  "c": "Lugares"
+ },
+ {
+  "f": "O Brasil tem a maior biodiversidade do planeta.",
+  "w": "Amazônia, Mata Atlântica, Cerrado, Caatinga, Pantanal e Pampa somam algo como 15% a 20% de todas as espécies conhecidas.",
+  "c": "Lugares"
+ },
+ {
+  "f": "O Pantanal é a maior planície alagável tropical do mundo.",
+  "w": "Na época das chuvas, os rios transbordam numa área enorme e quase plana. A água vai e volta, criando um mosaico de habitats.",
+  "c": "Lugares"
+ },
+ {
+  "f": "Nenhuma ponte cruza o rio Amazonas.",
+  "w": "O rio é largo, muda de margem com as cheias e corre por áreas pouco povoadas. Balsas e barcos fazem o trabalho das pontes.",
+  "c": "Lugares"
+ },
+ {
+  "f": "As Cataratas do Iguaçu têm cerca de 275 quedas-d'água.",
+  "w": "O rio Iguaçu despenca sobre degraus de rocha vulcânica em forma de ferradura, e a água se divide em centenas de saltos.",
+  "c": "Lugares"
+ },
+ {
+  "f": "A Lua tem terremotos.",
+  "w": "Sismógrafos deixados pelas missões Apollo registraram tremores lunares, causados pelas marés da Terra, por impactos e pelo encolhimento da Lua.",
+  "c": "Espaço"
+ },
+ {
+  "f": "O corpo humano tem cerca de 37 trilhões de células.",
+  "w": "A estimativa vem da soma de cada tecido e órgão. A maior parte são hemácias, as células vermelhas do sangue.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "Você carrega quase tantas bactérias quanto células próprias.",
+  "w": "Estimativas recentes falam em cerca de 38 trilhões de bactérias, a maioria no intestino, onde ajudam a digerir e a proteger o corpo.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "Bebês nascem com cerca de 300 ossos; adultos têm 206.",
+  "w": "Muitos ossos do bebê, como os do crânio, são separados para facilitar o parto e o crescimento. Com os anos, eles se fundem.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "Gatos não sentem o gosto doce.",
+  "w": "O gene que forma o receptor de doce está quebrado nos felinos. Como só comem carne, nunca precisaram dele.",
+  "c": "Animais"
+ },
+ {
+  "f": "O olfato de um cão é dezenas de milhares de vezes mais sensível que o nosso.",
+  "w": "Cães têm cerca de 300 milhões de receptores olfativos, contra uns 6 milhões nossos, e uma área do cérebro bem maior para cheiros.",
+  "c": "Animais"
+ },
+ {
+  "f": "Pinguins têm joelhos.",
+  "w": "Eles ficam escondidos sob as penas e a gordura. A perna dobrada fica dentro do corpo, por isso o pinguim parece andar com as coxas coladas.",
+  "c": "Animais"
+ },
+ {
+  "f": "Elefantes adultos não conseguem pular.",
+  "w": "Os ossos das pernas apontam para baixo, como colunas, para sustentar o peso. Falta a flexão que dá impulso a um salto.",
+  "c": "Animais"
+ },
+ {
+  "f": "Golfinhos dormem com metade do cérebro de cada vez.",
+  "w": "Eles precisam subir para respirar e vigiar predadores. Enquanto um hemisfério descansa, o outro mantém o animal alerta.",
+  "c": "Animais"
+ },
+ {
+  "f": "Uma colher de chá de estrela de nêutrons pesaria bilhões de toneladas.",
+  "w": "Nessas estrelas mortas, a gravidade esmaga os átomos e os nêutrons ficam colados uns nos outros, sem espaço vazio.",
+  "c": "Espaço"
+ },
+ {
+  "f": "A luz do Sol leva cerca de 8 minutos e 20 segundos para chegar até nós.",
+  "w": "O Sol está a uns 150 milhões de km. Mesmo a 300 mil km por segundo, a luz demora esse tempo. Você sempre vê o Sol do passado.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Saturno flutuaria se existisse uma banheira grande o suficiente.",
+  "w": "Ele é feito principalmente de hidrogênio e hélio, e sua densidade média é menor que a da água.",
+  "c": "Espaço"
+ },
+ {
+  "f": "A Grande Mancha Vermelha de Júpiter é uma tempestade maior que a Terra.",
+  "w": "É um anticiclone gigante observado há mais de 150 anos. Sem superfície sólida para frear, a tempestade se mantém por séculos.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Em Marte, o pôr do sol é azul.",
+  "w": "A poeira fina de Marte espalha a luz azul na direção do Sol. No fim da tarde, forma-se um halo azulado em volta dele.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Um ano em Netuno dura cerca de 165 anos terrestres.",
+  "w": "Netuno está 30 vezes mais longe do Sol que a Terra e anda devagar na órbita. Desde que foi descoberto, em 1846, completou uma volta só.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Há mais árvores na Terra do que estrelas na Via Láctea.",
+  "w": "Estima-se que existam uns 3 trilhões de árvores. A nossa galáxia tem entre 100 e 400 bilhões de estrelas.",
+  "c": "Plantas"
+ },
+ {
+  "f": "O Everest caberia inteiro na Fossa das Marianas, com sobra.",
+  "w": "O ponto mais fundo do oceano fica a quase 11 km. O Everest tem 8,8 km de altura, então ficaria mais de 2 km debaixo d'água.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "Só cerca de um quarto do fundo do mar foi mapeado em detalhe.",
+  "w": "A água bloqueia os radares usados para mapear a terra. Navios precisam varrer o oceano com sonar, um trabalho lento e caro.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "O sal de cozinha é feito de um metal explosivo e um gás venenoso.",
+  "w": "Sódio reage com violência na água e cloro é tóxico. Unidos, formam o cloreto de sódio, estável e essencial à vida.",
+  "c": "Ciência"
+ },
+ {
+  "f": "Diamante e grafite do lápis são feitos do mesmo elemento.",
+  "w": "Os dois são carbono puro. No diamante, os átomos formam uma rede rígida em 3D; no grafite, camadas que deslizam.",
+  "c": "Ciência"
+ },
+ {
+  "f": "Vidro não escorre com o tempo.",
+  "w": "Janelas antigas mais grossas embaixo vêm da forma como eram fabricadas, não do vidro derretendo. Ele é sólido em temperatura ambiente.",
+  "c": "Ciência"
+ },
+ {
+  "f": "O gelo boia, e isso salva a vida nos lagos.",
+  "w": "A água se expande ao congelar e fica menos densa. O gelo forma uma tampa na superfície e a água embaixo continua líquida.",
+  "c": "Ciência"
+ },
+ {
+  "f": "Pimenta arde porque engana o sensor de calor da boca.",
+  "w": "A capsaicina ativa o receptor TRPV1, o mesmo que detecta calor de verdade. O cérebro entende que a boca está queimando.",
+  "c": "Ciência"
+ },
+ {
+  "f": "Chocolate é tóxico para cães.",
+  "w": "Ele contém teobromina, que os cães eliminam muito devagar. Em doses altas, ela acelera o coração e afeta o sistema nervoso.",
+  "c": "Animais"
+ },
+ {
+  "f": "Para a botânica, a banana é uma baga, e o morango não.",
+  "w": "Baga é um fruto que vem de um único ovário com sementes dentro. No morango, as 'sementes' de fora são os frutos verdadeiros.",
+  "c": "Comida"
+ },
+ {
+  "f": "Amendoim não é uma castanha: é uma leguminosa.",
+  "w": "Ele é parente do feijão e da ervilha. As vagens se formam debaixo da terra, depois que a flor se curva até o solo.",
+  "c": "Comida"
+ },
+ {
+  "f": "O grão de café é a semente de uma frutinha vermelha.",
+  "w": "O cafeeiro dá frutos parecidos com cerejas. Dentro de cada um há duas sementes, que são secas, torradas e moídas.",
+  "c": "Comida"
+ },
+ {
+  "f": "O português é a língua mais falada do Hemisfério Sul.",
+  "w": "O Brasil, com mais de 200 milhões de pessoas, fica quase todo abaixo da linha do Equador, assim como Angola e Moçambique.",
+  "c": "Palavras"
+ },
+ {
+  "f": "O Rio de Janeiro já foi a capital de todo o Império Português.",
+  "w": "Fugindo de Napoleão, a família real veio para o Brasil em 1808. Até 1821, o reino foi governado do outro lado do Atlântico.",
+  "c": "História"
+ },
+ {
+  "f": "Os vikings não usavam capacetes com chifres.",
+  "w": "Nenhum capacete assim foi achado em sítios vikings. A imagem nasceu nos figurinos de óperas e pinturas do século XIX.",
+  "c": "História"
+ },
+ {
+  "f": "Napoleão não era baixinho.",
+  "w": "Ele media cerca de 1,69 m, altura normal para a época. A fama veio da confusão entre polegadas francesas e inglesas e da propaganda inimiga.",
+  "c": "História"
+ },
+ {
+  "f": "Cleópatra viveu mais perto da chegada à Lua que da construção da Grande Pirâmide.",
+  "w": "A pirâmide de Gizé foi erguida por volta de 2560 a.C. Cleópatra morreu em 30 a.C., e a Apollo 11 pousou em 1969.",
+  "c": "História"
+ },
+ {
+  "f": "A Universidade de Oxford é mais antiga que o Império Asteca.",
+  "w": "Já havia aulas em Oxford por volta de 1096. Tenochtitlán, a capital asteca, só foi fundada em 1325.",
+  "c": "História"
+ },
+ {
+  "f": "Em 1947, uma mariposa de verdade travou um computador.",
+  "w": "A equipe de Grace Hopper achou o inseto preso num relé do Harvard Mark II e colou no diário: 'primeiro caso real de bug encontrado'.",
+  "c": "Invenções"
+ },
+ {
+  "f": "O QR Code foi inventado para rastrear peças de carro.",
+  "w": "A empresa japonesa Denso Wave o criou em 1994 para a linha de montagem da Toyota. Ele guarda muito mais dados que um código de barras.",
+  "c": "Invenções"
+ },
+ {
+  "f": "O símbolo @ se chama arroba por causa de uma antiga medida de peso.",
+  "w": "Em português e espanhol, a arroba era uma unidade de uns 15 kg, e o símbolo era usado nos registros comerciais.",
+  "c": "Palavras"
+ },
+ {
+  "f": "A primeira fotografia da história levou horas para ser feita.",
+  "w": "Por volta de 1826, Niépce usou uma placa com betume que endurecia com a luz. A exposição durou pelo menos oito horas.",
+  "c": "História"
+ },
+ {
+  "f": "Um raio pode cair duas vezes no mesmo lugar.",
+  "w": "Na verdade, prefere: pontos altos e condutores atraem descargas. O Empire State, em Nova York, leva dezenas de raios por ano.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "Da Terra, sempre vemos a mesma face da Lua.",
+  "w": "A Lua leva o mesmo tempo para girar em torno de si e para dar a volta na Terra. É o chamado acoplamento de maré.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Uma nuvem comum pesa centenas de toneladas.",
+  "w": "Uma nuvem de 1 km³ tem cerca de 500 toneladas de gotinhas de água. Ela flutua porque as gotas são minúsculas e o ar sobe por baixo.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "Todo arco-íris é, na verdade, um círculo completo.",
+  "w": "A luz volta das gotas num ângulo fixo de cerca de 42°. Do chão, o horizonte corta metade; de um avião, dá para ver o círculo inteiro.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "O céu é azul porque o ar espalha mais a luz azul.",
+  "w": "As moléculas do ar desviam muito mais as ondas curtas, como o azul, do que as longas, como o vermelho. É o espalhamento de Rayleigh.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "O mar é salgado por causa das rochas.",
+  "w": "A chuva desgasta as rochas e os rios levam os minerais até o mar. A água evapora, mas o sal fica e se acumula há milhões de anos.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "O maior deserto do mundo é gelado: a Antártida.",
+  "w": "Deserto é onde quase não chove. O interior da Antártida recebe menos precipitação por ano que muitas partes do Saara.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "A Austrália é mais larga que a Lua.",
+  "w": "De leste a oeste, a Austrália tem cerca de 4 mil km. O diâmetro da Lua é de uns 3.474 km.",
+  "c": "Lugares"
+ },
+ {
+  "f": "A França é o país com mais fusos horários: 12.",
+  "w": "Contando seus territórios espalhados pelo mundo, como Polinésia, Guiana Francesa e Reunião, a França cobre 12 fusos.",
+  "c": "Lugares"
+ },
+ {
+  "f": "O Saara já foi verde, com lagos e girafas.",
+  "w": "Entre 11 mil e 5 mil anos atrás, uma variação da órbita da Terra fortaleceu as monções africanas e levou chuva ao deserto.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "A Nova Zelândia não tem cobras nativas.",
+  "w": "As ilhas se separaram dos continentes há dezenas de milhões de anos, e as cobras nunca chegaram lá pelo mar.",
+  "c": "Lugares"
+ },
+ {
+  "f": "A pele é o maior órgão do corpo humano.",
+  "w": "Num adulto, ela cobre quase 2 m² e pesa alguns quilos. Protege, regula a temperatura e sente toque, dor e calor.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "O fígado consegue crescer de novo.",
+  "w": "Mesmo depois de perder boa parte do tecido, as células restantes se multiplicam até o órgão voltar quase ao tamanho original.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "O corpo humano brilha, mas fraco demais para enxergarmos.",
+  "w": "Reações químicas nas células emitem uma luz mil vezes mais fraca do que nossos olhos percebem. Câmeras ultrassensíveis já a registraram.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "O arrepio é uma herança de ancestrais peludos.",
+  "w": "Pequenos músculos erguem os pelos no frio ou no susto. Num animal peludo, isso aquece ou faz parecer maior. Em nós, sobrou o arrepio.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "Você é um pouco mais alto de manhã.",
+  "w": "Durante o dia, o peso do corpo comprime os discos entre as vértebras. Deitado à noite, eles se recuperam e você ganha cerca de 1 cm.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "Polvos sentem o gosto com os braços.",
+  "w": "As ventosas têm receptores químicos. Ao tocar algo, o polvo já sabe se é comida, e boa parte dos seus neurônios fica nos próprios braços.",
+  "c": "Animais"
+ },
+ {
+  "f": "Borboletas sentem o gosto com as patas.",
+  "w": "Elas têm receptores de sabor nas patas. Pousando numa folha, a fêmea sabe se ali é um bom lugar para botar os ovos.",
+  "c": "Animais"
+ },
+ {
+  "f": "Tardígrados já sobreviveram ao vácuo do espaço.",
+  "w": "Em 2007, foram levados para fora de um satélite. Eles se desidratam e entram em animação suspensa, voltando à vida com água.",
+  "c": "Animais"
+ },
+ {
+  "f": "Existe uma água-viva que consegue rejuvenescer.",
+  "w": "A Turritopsis dohrnii, quando ferida ou velha, pode voltar à fase de pólipo e recomeçar o ciclo de vida, repetidas vezes.",
+  "c": "Animais"
+ },
+ {
+  "f": "Beija-flores conseguem voar para trás.",
+  "w": "As asas giram no ombro e batem em forma de oito, gerando força nas duas direções. Assim eles pairam, sobem e recuam.",
+  "c": "Animais"
+ },
+ {
+  "f": "A capivara é o maior roedor do mundo.",
+  "w": "Um adulto pode passar de 60 kg. Ela vive perto da água, nada muito bem e consegue ficar alguns minutos submersa.",
+  "c": "Animais"
+ },
+ {
+  "f": "O boto-cor-de-rosa nasce cinza e fica rosado com o tempo.",
+  "w": "A cor vem de cicatrizes de brigas e brincadeiras e de vasos sanguíneos perto da pele. Machos costumam ser mais rosados.",
+  "c": "Animais"
+ },
+ {
+  "f": "O tucano usa o bico como ar-condicionado.",
+  "w": "O bico é cheio de vasos sanguíneos. No calor, o sangue passa por ali e solta calor; no frio, o fluxo diminui para guardar calor.",
+  "c": "Animais"
+ },
+ {
+  "f": "O pirarucu respira ar e precisa subir à superfície.",
+  "w": "Ele tem uma bexiga natatória que funciona como pulmão. Assim sobrevive em águas pobres em oxigênio da Amazônia.",
+  "c": "Animais"
+ },
+ {
+  "f": "Formigas-cortadeiras são agricultoras.",
+  "w": "Elas não comem as folhas que carregam. Usam-nas para cultivar um fungo dentro do formigueiro, que é o seu alimento.",
+  "c": "Animais"
+ },
+ {
+  "f": "A luz do vaga-lume quase não produz calor.",
+  "w": "Ela vem de uma reação química entre luciferina e oxigênio. Quase toda a energia vira luz, ao contrário de uma lâmpada comum.",
+  "c": "Animais"
+ },
+ {
+  "f": "Cada zebra tem um padrão de listras único.",
+  "w": "As listras funcionam como impressões digitais. Pesquisas indicam que elas confundem moscas, que têm dificuldade de pousar.",
+  "c": "Animais"
+ },
+ {
+  "f": "A girafa tem o mesmo número de vértebras no pescoço que nós: sete.",
+  "w": "Quase todos os mamíferos têm sete vértebras cervicais. Na girafa, cada uma pode passar de 25 cm.",
+  "c": "Animais"
+ },
+ {
+  "f": "Corujas não giram a cabeça 360°.",
+  "w": "Elas chegam a cerca de 270°. Têm vértebras extras e vasos sanguíneos especiais que mantêm o sangue fluindo no giro.",
+  "c": "Animais"
+ },
+ {
+  "f": "Morcegos não são cegos.",
+  "w": "Todos enxergam, e muitos enxergam bem. Vários também usam a ecolocalização, emitindo sons e ouvindo o eco para caçar no escuro.",
+  "c": "Animais"
+ },
+ {
+  "f": "Avestruzes não enterram a cabeça na areia.",
+  "w": "O mito vem de quando eles abaixam a cabeça até o ninho, um buraco no chão, para virar os ovos. De longe, parece que a cabeça sumiu.",
+  "c": "Animais"
+ },
+ {
+  "f": "A corcova do camelo guarda gordura, não água.",
+  "w": "A gordura concentrada serve de reserva de energia e deixa o resto do corpo mais fresco. A água fica guardada no sangue e nos tecidos.",
+  "c": "Animais"
+ },
+ {
+  "f": "O focinho de cada cachorro tem um desenho único.",
+  "w": "As dobras e ranhuras do nariz canino são únicas, como uma impressão digital, e podem ser usadas para identificar o animal.",
+  "c": "Animais"
+ },
+ {
+  "f": "A galinha é parente viva do tiranossauro.",
+  "w": "As aves descendem de dinossauros terópodes, o mesmo grupo do T. rex. Proteínas fósseis de T. rex lembram as das aves atuais.",
+  "c": "Animais"
+ },
+ {
+  "f": "O maior ser vivo do mundo é um fungo.",
+  "w": "Um único fungo Armillaria, no Oregon (EUA), se espalha por quase 10 km² debaixo da terra e pode ter milhares de anos.",
+  "c": "Plantas"
+ },
+ {
+  "f": "Raízes de árvores trocam nutrientes por redes de fungos.",
+  "w": "Fungos se ligam às raízes e formam redes subterrâneas. Por elas, árvores trocam açúcares, água e nutrientes com os fungos e entre si.",
+  "c": "Plantas"
+ },
+ {
+  "f": "Batata e tomate são da mesma família.",
+  "w": "Os dois são solanáceas, parentes também da berinjela e da pimenta. Dá até para enxertar um no outro e colher os dois.",
+  "c": "Plantas"
+ },
+ {
+  "f": "A baunilha vem de uma orquídea.",
+  "w": "É a vagem de uma orquídea do México. Fora de lá, as flores precisam ser polinizadas à mão, uma a uma, e por isso ela é tão cara.",
+  "c": "Plantas"
+ },
+ {
+  "f": "No caju, a fruta de verdade é a castanha.",
+  "w": "A parte suculenta é o pedúnculo, que incha e vira um pseudofruto. O fruto botânico é a castanha pendurada embaixo.",
+  "c": "Comida"
+ },
+ {
+  "f": "A palavra 'OK' nasceu de uma piada de 1839.",
+  "w": "Jornais de Boston brincavam com abreviações erradas, e 'O.K.' vinha de 'oll korrect', um 'all correct' escrito errado de propósito.",
+  "c": "Palavras"
+ },
+ {
+  "f": "O velcro foi inspirado num carrapicho.",
+  "w": "Em 1941, George de Mestral viu os carrapichos grudados no seu cachorro. No microscópio, achou ganchinhos que prendiam nos pelos.",
+  "c": "Invenções"
+ },
+ {
+  "f": "O micro-ondas foi descoberto quando um chocolate derreteu.",
+  "w": "Em 1945, Percy Spencer trabalhava com radares e notou que a barra no seu bolso tinha derretido. As micro-ondas agitavam as moléculas.",
+  "c": "Invenções"
+ },
+ {
+  "f": "A penicilina foi descoberta por acaso.",
+  "w": "Em 1928, Alexander Fleming viu que um mofo que contaminou uma placa matava as bactérias ao redor. Dali veio o primeiro antibiótico.",
+  "c": "Invenções"
+ },
+ {
+  "f": "O primeiro e-mail com @ foi enviado em 1971.",
+  "w": "Ray Tomlinson escolheu o @ para separar o nome do usuário do computador, porque era um símbolo quase sem uso nos teclados.",
+  "c": "Invenções"
+ },
+ {
+  "f": "O ano bissexto existe porque a Terra demora 365 dias e quase 6 horas.",
+  "w": "A volta ao Sol leva cerca de 365,24 dias. Somar um dia a cada quatro anos impede que o calendário se desloque das estações.",
+  "c": "Ciência"
+ },
+ {
+  "f": "Os algarismos que usamos vieram da Índia.",
+  "w": "Matemáticos indianos criaram o sistema com o zero. Os árabes o levaram adiante, e Fibonacci o popularizou na Europa em 1202.",
+  "c": "Invenções"
+ },
+ {
+  "f": "Estalar os dedos não causa artrite.",
+  "w": "O som vem de bolhas de gás se formando no líquido das articulações. Um médico estalou só uma das mãos por 60 anos e não viu diferença.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "A cebola faz chorar por causa de um gás.",
+  "w": "Ao cortar, enzimas liberam um composto de enxofre que vira gás e irrita os olhos. As lágrimas são a defesa para lavar o irritante.",
+  "c": "Ciência"
+ },
+ {
+  "f": "A pipoca estoura por causa da água dentro do grão.",
+  "w": "Cada grão tem um pouco de umidade. No calor, ela vira vapor, a pressão sobe até a casca romper e o amido se expande numa espuma.",
+  "c": "Ciência"
+ },
+ {
+  "f": "O cheiro de chuva tem nome: petricor.",
+  "w": "Vem de óleos de plantas e da geosmina, produzida por bactérias do solo. As gotas jogam esses compostos no ar quando batem na terra seca.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "Astronautas veem cerca de 16 nasceres do sol por dia.",
+  "w": "A Estação Espacial dá uma volta na Terra a cada 90 minutos, passando do dia para a noite várias vezes.",
+  "c": "Espaço"
+ },
+ {
+  "f": "As pegadas na Lua podem durar milhões de anos.",
+  "w": "Lá não há vento nem chuva para apagá-las. Só impactos de pequenos meteoritos vão desgastando a poeira bem devagar.",
+  "c": "Espaço"
+ },
+ {
+  "f": "O Sol tem 99,8% de toda a massa do Sistema Solar.",
+  "w": "Planetas, luas, asteroides e cometas, todos juntos, somam só uns 0,2%. A maior parte desse resto é Júpiter.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Olhar as estrelas é olhar para o passado.",
+  "w": "A luz leva tempo para viajar. A de uma estrela a 100 anos-luz saiu de lá há 100 anos; você vê a estrela como ela era.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Existem vulcões que soltam gelo.",
+  "w": "Em Encélado, lua de Saturno, jatos de vapor e cristais de gelo saem por rachaduras, vindos de um oceano escondido sob a crosta.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Plutão é menor que a nossa Lua.",
+  "w": "Plutão tem cerca de 2.377 km de diâmetro; a Lua, uns 3.474 km. Por isso, e pela órbita dividida, virou planeta-anão.",
+  "c": "Espaço"
+ },
+ {
+  "f": "A Amazônia cria seus próprios rios voadores.",
+  "w": "As árvores liberam vapor que o vento leva em correntes pelo céu. Essa umidade vira chuva em outras regiões do Brasil.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "Salvador foi a capital do Brasil por mais de 200 anos.",
+  "w": "Ela foi a sede do governo de 1549 a 1763. Depois, a capital passou para o Rio, por causa do ouro de Minas Gerais.",
+  "c": "História"
+ },
+ {
+  "f": "Brasília foi construída em cerca de 41 meses.",
+  "w": "As obras começaram no fim de 1956 e a cidade foi inaugurada em abril de 1960, com milhares de trabalhadores dia e noite.",
+  "c": "História"
+ },
+ {
+  "f": "O nome Brasil vem de uma árvore.",
+  "w": "O pau-brasil tinha um tom de vermelho cor de brasa, usado para tingir tecidos na Europa. A madeira deu nome ao país.",
+  "c": "Palavras"
+ },
+ {
+  "f": "Santos-Dumont ajudou a popularizar o relógio de pulso.",
+  "w": "Ele pediu ao amigo Louis Cartier um relógio que pudesse ver sem soltar as mãos dos controles. O modelo Santos virou moda.",
+  "c": "História"
+ },
+ {
+  "f": "O cérebro não sente dor.",
+  "w": "O tecido cerebral não tem receptores de dor. Por isso, algumas cirurgias são feitas com o paciente acordado, conversando.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "A córnea não tem vasos sanguíneos.",
+  "w": "Ela precisa ser transparente para a luz passar. Seu oxigênio vem direto do ar, dissolvido na lágrima.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "Ninguém consegue fazer cócegas em si mesmo.",
+  "w": "O cerebelo prevê os seus próprios movimentos e avisa o cérebro, que diminui a reação. Sem surpresa, não há cócegas.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "O DNA de uma única célula, esticado, mede cerca de 2 metros.",
+  "w": "Ele fica enrolado em proteínas e dobrado várias vezes, até caber num núcleo milhares de vezes menor que um milímetro.",
+  "c": "Corpo humano"
+ },
+ {
+  "f": "Dá para saber a que distância caiu um raio contando segundos.",
+  "w": "A luz chega quase na hora, o som do trovão anda uns 340 m por segundo. A cada 3 segundos de espera, o raio está a cerca de 1 km.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "O Oceano Pacífico é maior que toda a terra firme do planeta junta.",
+  "w": "Ele cobre cerca de 165 milhões de km². Somados, todos os continentes e ilhas ficam perto de 149 milhões.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "A água pode ferver e congelar ao mesmo tempo.",
+  "w": "No chamado ponto triplo, com pressão e temperatura certas, gelo, água e vapor coexistem em equilíbrio.",
+  "c": "Ciência"
+ },
+ {
+  "f": "O hélio não deixa a voz mais aguda; muda o timbre.",
+  "w": "As cordas vocais vibram igual. Mas o som anda mais rápido no hélio, e as ressonâncias da boca destacam frequências mais altas.",
+  "c": "Ciência"
+ },
+ {
+  "f": "Todo peixe-palhaço nasce macho.",
+  "w": "Em cada grupo, a maior é a fêmea. Se ela some, o macho dominante muda de sexo e assume o lugar dela.",
+  "c": "Animais"
+ },
+ {
+  "f": "Axolotes regeneram patas, coração e partes do cérebro.",
+  "w": "As células no local da ferida voltam a um estado parecido com o de embrião e reconstroem o tecido perdido sem cicatriz.",
+  "c": "Animais"
+ },
+ {
+  "f": "O pinguim-imperador macho choca o ovo nos pés por dois meses.",
+  "w": "Ele equilibra o ovo sobre as patas, coberto por uma dobra de pele, no inverno antártico, sem comer, enquanto a fêmea vai ao mar.",
+  "c": "Animais"
+ },
+ {
+  "f": "A lula-colossal tem os maiores olhos do reino animal.",
+  "w": "Cada olho pode ter uns 27 cm. Olhos enormes ajudam a perceber o brilho fraco de predadores, como cachalotes, no mar profundo.",
+  "c": "Animais"
+ },
+ {
+  "f": "O falcão-peregrino passa de 300 km/h num mergulho.",
+  "w": "Ele dobra as asas e mergulha sobre a presa. É o animal mais rápido do mundo, com narinas adaptadas para respirar nessa velocidade.",
+  "c": "Animais"
+ },
+ {
+  "f": "Golfinhos se chamam por 'nomes'.",
+  "w": "Cada golfinho cria um assobio próprio. Os outros imitam esse assobio para chamá-lo, como se dissessem seu nome.",
+  "c": "Animais"
+ },
+ {
+  "f": "A pele do urso-polar é preta.",
+  "w": "E os pelos não são brancos: são transparentes e ocos. Eles espalham a luz, parecendo brancos, enquanto a pele escura absorve calor.",
+  "c": "Animais"
+ },
+ {
+  "f": "O ornitorrinco é um mamífero que bota ovos.",
+  "w": "Ele pertence aos monotremados, um grupo antigo. Também brilha em tons verde-azulados sob luz ultravioleta.",
+  "c": "Animais"
+ },
+ {
+  "f": "Os incas registravam informações em nós de corda.",
+  "w": "Os quipus eram cordões com nós de vários tipos e cores. Serviam para guardar números de censos, impostos e colheitas.",
+  "c": "História"
+ },
+ {
+  "f": "A palavra vacina vem de 'vaca'.",
+  "w": "Em 1796, Edward Jenner protegeu um menino da varíola usando material da varíola bovina. Em latim, vaca é 'vacca'.",
+  "c": "Palavras"
+ },
+ {
+  "f": "Os astecas usavam sementes de cacau como dinheiro.",
+  "w": "O cacau era valioso e difícil de produzir. Registros da época listam quantas sementes custavam um coelho ou um peru.",
+  "c": "História"
+ },
+ {
+  "f": "A pólvora foi inventada por alquimistas que buscavam a imortalidade.",
+  "w": "No século IX, alquimistas chineses misturavam salitre, enxofre e carvão procurando um elixir. A mistura pegou fogo com força.",
+  "c": "História"
+ },
+ {
+  "f": "O Cristo Redentor é atingido por raios várias vezes por ano.",
+  "w": "Ele está no alto do Corcovado, a mais de 700 metros. Para-raios nos braços e na cabeça protegem a estátua.",
+  "c": "Terra e clima"
+ },
+ {
+  "f": "O maior vulcão do Sistema Solar fica em Marte.",
+  "w": "O Monte Olimpo tem cerca de 22 km de altura. Sem placas tectônicas, a lava saiu sempre no mesmo ponto por milhões de anos.",
+  "c": "Espaço"
+ },
+ {
+  "f": "Um copo d'água tem mais moléculas do que há copos d'água nos oceanos.",
+  "w": "Um copo tem cerca de 10 septilhões de moléculas. Os oceanos encheriam 'só' uns 10 sextilhões de copos, mil vezes menos.",
+  "c": "Ciência"
+ }
 ]
