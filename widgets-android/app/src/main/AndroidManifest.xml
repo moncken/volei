@@ -60,5 +60,14 @@
         </receiver>
 
 
+        <service
+            android:name=".CurioPilhaService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <service
+            android:name=".NewsPilhaService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
     </application>
 </manifest>

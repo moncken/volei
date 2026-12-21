@@ -25,6 +25,11 @@ class CurioWidget : AppWidgetProvider() {
     override fun onReceive(ctx: Context, intent: Intent) {
         super.onReceive(ctx, intent)
         when (intent.action) {
+            Deslizar.ACAO_VIRAR -> {
+                val item = intent.getIntExtra(Deslizar.EXTRA_ITEM, -1)
+                Prefs.setVirada(ctx, if (Prefs.virada(ctx) == item) -1 else item)
+                Deslizar.recarregar(ctx, ids(ctx))
+            }
             ACAO_VIRAR -> {
                 val pos = Prefs.posicao(ctx, TIPO)
                 val virada = if (Prefs.virada(ctx) == item(ctx, pos)) -1 else item(ctx, pos)
@@ -80,7 +85,10 @@ class CurioWidget : AppWidgetProvider() {
             rv.setInt(R.id.pile2, "setBackgroundResource", Paleta.cartao(item(ctx, (pos + 2) % total)))
         }
 
-        fun montar(ctx: Context, id: Int) = RemoteViews(ctx.packageName, R.layout.widget_curio).apply {
+        fun montar(ctx: Context, id: Int): RemoteViews =
+            if (Modo.deslizar(ctx)) Deslizar.montarCurio(ctx, id) else montarTocar(ctx, id)
+
+        fun montarTocar(ctx: Context, id: Int) = RemoteViews(ctx.packageName, R.layout.widget_curio).apply {
             val total = Curiosidades.todas(ctx).size
             val pos = Prefs.posicao(ctx, TIPO) % total
             val slot = Prefs.slot(ctx, TIPO)
@@ -124,6 +132,7 @@ class CurioWidget : AppWidgetProvider() {
                 Prefs.setPosicao(ctx, TIPO, 0)
                 Prefs.setVirada(ctx, -1)
                 remontarTodos(ctx)
+                if (Modo.deslizar(ctx)) Deslizar.recarregar(ctx, ids(ctx))
             }
         }
     }

@@ -23,14 +23,53 @@
             android:layout_marginTop="12dp"
             android:fontFamily="@font/manrope_medium"
             android:lineSpacingMultiplier="1.25"
-            android:text="Dois widgets para a tela inicial. Para passar ao próximo cartão, toque no botão › ou nos cartões de trás da pilha: o da frente sai voando e vai para o fim. Em Curiosidades, toque no cartão para ver o porquê. Em Boas notícias, toque no título para abrir a matéria. As notícias são buscadas pelo próprio app a cada 4 horas."
+            android:text="Dois widgets para a tela inicial. Em Curiosidades, toque no cartão para ver o porquê. Em Boas notícias, toque no cartão para abrir a matéria. As notícias são buscadas pelo próprio app, no celular, a cada 4 horas."
             android:textColor="#D9FFFFFF"
             android:textSize="15sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="@font/fraunces_italic"
+            android:text="Como passar os cartões"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
+        <TextView
+            android:id="@+id/modo_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/manrope_medium"
+            android:lineSpacingMultiplier="1.25"
+            android:textColor="#B3FFFFFF"
+            android:textSize="13sp" />
+        <RadioGroup
+            android:id="@+id/modo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp">
+            <RadioButton
+                android:id="@+id/modo_deslizar"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:buttonTint="#FFB547"
+                android:fontFamily="@font/manrope_bold"
+                android:text="Deslizar com o dedo (pilha do Android)"
+                android:textColor="#FFFFFF" />
+            <RadioButton
+                android:id="@+id/modo_tocar"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:buttonTint="#FFB547"
+                android:fontFamily="@font/manrope_bold"
+                android:text="Tocar no › (visual do protótipo)"
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
         <Button
             android:id="@+id/add_curio"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="20dp"
             android:backgroundTint="#FFB547"
             android:fontFamily="@font/manrope_bold"
             android:text="Adicionar Curiosidades à tela inicial"

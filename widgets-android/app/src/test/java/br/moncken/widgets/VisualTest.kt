@@ -30,6 +30,9 @@ private fun iniciarWork(ctx: Context) = runCatching {
         .setExecutor(java.util.concurrent.Executors.newSingleThreadExecutor()).build())
 }
 
+private fun modoTocar(ctx: Context) =
+    ctx.getSharedPreferences("estado", Context.MODE_PRIVATE).edit().putString("modo", Modo.TOCAR).commit()
+
 private fun noticiasExemplo(ctx: Context) {
     val arr = JSONArray()
     listOf(
@@ -52,7 +55,7 @@ class VisualTest {
     private val saida = File(System.getProperty("visual.out") ?: "build/visual").apply { mkdirs() }
     private fun dp(v: Int) = (v * ctx.resources.displayMetrics.density).toInt()
 
-    @Before fun antes() { iniciarWork(ctx); noticiasExemplo(ctx) }
+    @Before fun antes() { iniciarWork(ctx); noticiasExemplo(ctx); modoTocar(ctx) }
 
     private fun salvar(nome: String, widgets: List<Pair<View, Int>>) {
         val tela = LinearLayout(ctx).apply {
@@ -95,13 +98,46 @@ class VisualTest {
         val c2 = widget(CurioWidget::class.java, R.layout.widget_curio)
         salvar("limites", listOf(c1 to 250, c2 to 250))
     }
+
+    /** Cartões do modo deslizar no tamanho que o StackView dá ao filho (~90% da área). */
+    @Test
+    fun desenharPilha() {
+        val todas = Curiosidades.todas(ctx)
+        val longo = todas.indices.maxBy { todas[it].fato.length }
+        val longoPq = todas.indices.maxBy { todas[it].porque.length }
+        fun curio(idx: Int, porque: Boolean): View {
+            val rv = android.widget.RemoteViews(ctx.packageName, R.layout.item_curio_swipe)
+            rv.setInt(R.id.card, "setBackgroundResource", Paleta.cartao(idx))
+            rv.setTextViewText(R.id.fact, todas[idx].fato); rv.setTextViewText(R.id.why, todas[idx].porque)
+            rv.setViewVisibility(R.id.fact, if (porque) View.GONE else View.VISIBLE)
+            rv.setViewVisibility(R.id.back, if (porque) View.VISIBLE else View.GONE)
+            return rv.apply(ctx, android.widget.FrameLayout(ctx))
+        }
+        val n = Noticias.salvas(ctx)[0]
+        val rv = android.widget.RemoteViews(ctx.packageName, R.layout.item_news_swipe)
+        rv.setTextViewText(R.id.title, n.titulo); rv.setTextViewText(R.id.source, "${n.tema} · ${n.fonte}")
+        val news = rv.apply(ctx, android.widget.FrameLayout(ctx))
+        val tela = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(30), dp(30), dp(30), dp(30))
+            setBackgroundColor(Color.parseColor("#2A2468"))
+            listOf(curio(longo, false), curio(longoPq, true), news).forEach {
+                addView(it, LinearLayout.LayoutParams(dp(335), dp(176)).apply { bottomMargin = dp(20) })
+            }
+        }
+        tela.measure(View.MeasureSpec.makeMeasureSpec(dp(412), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+        tela.layout(0, 0, tela.measuredWidth, tela.measuredHeight)
+        val bmp = Bitmap.createBitmap(tela.width, tela.height, Bitmap.Config.ARGB_8888)
+        tela.draw(Canvas(bmp))
+        FileOutputStream(File(saida, "pilha.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
 }
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class BotaoTest {
     private val ctx: Context = ApplicationProvider.getApplicationContext()
-    @Before fun antes() { iniciarWork(ctx); noticiasExemplo(ctx) }
+    @Before fun antes() { iniciarWork(ctx); noticiasExemplo(ctx); modoTocar(ctx) }
 
     private fun frente(v: View, ids: IntArray): String {
         val f = v.findViewById<ViewFlipper>(R.id.flipper)

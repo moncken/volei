@@ -20,6 +20,14 @@ class MainActivity : Activity() {
         CurioWidget.remontarTodos(this)
         NewsWidget.remontarTodos(this)
 
+        val grupo = findViewById<android.widget.RadioGroup>(R.id.modo)
+        grupo.check(if (Modo.deslizar(this)) R.id.modo_deslizar else R.id.modo_tocar)
+        mostrarModo()
+        grupo.setOnCheckedChangeListener { _, id ->
+            Modo.definir(this, if (id == R.id.modo_deslizar) Modo.DESLIZAR else Modo.TOCAR)
+            mostrarModo()
+        }
+
         findViewById<Button>(R.id.add_curio).setOnClickListener { fixar(CurioWidget::class.java) }
         findViewById<Button>(R.id.add_news).setOnClickListener { fixar(NewsWidget::class.java) }
         findViewById<Button>(R.id.refresh).setOnClickListener {
@@ -41,6 +49,13 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         mostrarStatus()
+    }
+
+    private fun mostrarModo() {
+        findViewById<TextView>(R.id.modo_info).text = if (Modo.deslizar(this))
+            "Deslize o cartão da frente para cima ou para baixo. É o único gesto que o Android permite em widgets, e a pilha fica no desenho do sistema, em cascata."
+        else
+            "Cartões tortos como no protótipo, com animação ao passar. Widgets não aceitam arrastar nesse desenho: passe tocando no › ou nos cartões de trás."
     }
 
     private fun fixar(cls: Class<*>) {

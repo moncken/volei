@@ -5,7 +5,10 @@ Dois widgets para a tela inicial, feitos para o Galaxy S24+ (One UI), Android 8 
 - **Curiosidades**: 150 curiosidades com explicação. Toque no cartão para ver o porquê.
 - **Boas notícias**: 3 notícias por dia, de fontes diferentes, filtrando celebridades, política, tragédias e histórias pessoais banais. Toque no título para abrir a matéria.
 
-Cartões em cor sólida, empilhados e levemente tortos, sobre fundo transparente. Toque no botão › ou nos cartões de trás para passar ao próximo: o da frente sai com animação e vai para o fim da pilha. (Widgets Android não aceitam arrastar com o dedo fora do StackView, que desenha os cartões em cascata; por isso a pilha é montada à mão.)
+Dois modos, escolhidos no app:
+
+- **Deslizar (padrão):** deslize o cartão da frente para cima ou para baixo. Usa o StackView do Android, o único componente de widget que aceita gesto; a pilha fica no desenho do sistema, em cascata.
+- **Tocar:** cartões tortos como no protótipo, com animação ao passar, mas só por toque (botão › ou cartões de trás). Widgets não aceitam arrastar nesse desenho.
 
 As notícias são buscadas pelo próprio app, no celular, a cada 4 horas (WorkManager), com internet. As 3 escolhidas ficam fixas até o dia seguinte.
 

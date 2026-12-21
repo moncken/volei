@@ -70,7 +70,10 @@ class NewsWidget : AppWidgetProvider() {
             rv.setInt(R.id.pile2, "setBackgroundResource", Paleta.cartao(CORES[(pos + 2) % 3]))
         }
 
-        fun montar(ctx: Context, id: Int) = RemoteViews(ctx.packageName, R.layout.widget_news).apply {
+        fun montar(ctx: Context, id: Int): RemoteViews =
+            if (Modo.deslizar(ctx)) Deslizar.montarNews(ctx, id) else montarTocar(ctx, id)
+
+        fun montarTocar(ctx: Context, id: Int) = RemoteViews(ctx.packageName, R.layout.widget_news).apply {
             val lista = Noticias.salvas(ctx)
             val proxima = PendingIntent.getBroadcast(ctx, 2,
                 Intent(ctx, NewsWidget::class.java).setAction(ACAO_PROXIMA),
@@ -99,6 +102,7 @@ class NewsWidget : AppWidgetProvider() {
             if (!novas) return
             Prefs.setPosicao(ctx, TIPO, 0)
             remontarTodos(ctx)
+            if (Modo.deslizar(ctx)) Deslizar.recarregar(ctx, ids(ctx))
         }
 
         fun remontarTodos(ctx: Context) {

@@ -3,7 +3,7 @@
     android:description="@string/widget_news_desc"
     android:initialLayout="@layout/widget_news"
     android:minWidth="250dp"
-    android:minHeight="310dp"
+    android:minHeight="250dp"
     android:minResizeWidth="200dp"
     android:minResizeHeight="160dp"
     android:previewLayout="@layout/preview_news"
