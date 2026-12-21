@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tinta">#1E1530</color>
+    <color name="tinta_suave">#CC1E1530</color>
+    <color name="fundo_app">#1B1838</color>
+</resources>

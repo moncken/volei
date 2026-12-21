@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cartões do Dia</string>
+    <string name="widget_curio">Curiosidades</string>
+    <string name="widget_news">Boas notícias</string>
+    <string name="widget_curio_desc">150 curiosidades com o porquê</string>
+    <string name="widget_news_desc">3 boas notícias por dia</string>
+</resources>

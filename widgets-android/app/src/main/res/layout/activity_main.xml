@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo_app"
+    android:fitsSystemWindows="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="@font/fraunces_semibold"
+            android:text="@string/app_name"
+            android:textColor="#FFFFFF"
+            android:textSize="34sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/manrope_medium"
+            android:lineSpacingMultiplier="1.25"
+            android:text="Dois widgets para a tela inicial. Deslize o cartão de cima para cima ou para baixo para passar ao próximo; ele vai para o fim da pilha. Em Curiosidades, toque no cartão para ver o porquê. Em Boas notícias, toque no título para abrir a matéria."
+            android:textColor="#D9FFFFFF"
+            android:textSize="15sp" />
+        <Button
+            android:id="@+id/add_curio"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="28dp"
+            android:backgroundTint="#FFB547"
+            android:fontFamily="@font/manrope_bold"
+            android:text="Adicionar Curiosidades à tela inicial"
+            android:textAllCaps="false"
+            android:textColor="@color/tinta"
+            android:textSize="15sp" />
+        <Button
+            android:id="@+id/add_news"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#7EE0C3"
+            android:fontFamily="@font/manrope_bold"
+            android:text="Adicionar Boas notícias à tela inicial"
+            android:textAllCaps="false"
+            android:textColor="@color/tinta"
+            android:textSize="15sp" />
+        <Button
+            android:id="@+id/refresh"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#B9A7FF"
+            android:fontFamily="@font/manrope_bold"
+            android:text="Buscar as notícias de hoje agora"
+            android:textAllCaps="false"
+            android:textColor="@color/tinta"
+            android:textSize="15sp" />
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/manrope_medium"
+            android:lineSpacingMultiplier="1.3"
+            android:textColor="#B3FFFFFF"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

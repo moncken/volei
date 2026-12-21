@@ -1,0 +1,58 @@
+package br.moncken.widgets
+
+import android.content.Context
+import org.json.JSONArray
+import java.time.LocalDate
+
+/** Uma curiosidade: o fato e o porquê. */
+data class Curio(val fato: String, val porque: String)
+
+object Curiosidades {
+    @Volatile private var cache: List<Curio>? = null
+
+    fun todas(ctx: Context): List<Curio> = cache ?: synchronized(this) {
+        cache ?: run {
+            val txt = ctx.assets.open("curiosidades.json").bufferedReader().use { it.readText() }
+            val arr = JSONArray(txt)
+            List(arr.length()) { i ->
+                val o = arr.getJSONObject(i)
+                Curio(o.getString("f"), o.getString("w"))
+            }.also { cache = it }
+        }
+    }
+
+    /** A cada dia, uma curiosidade diferente fica no topo da pilha. */
+    fun inicioDoDia(total: Int): Int =
+        if (total == 0) 0 else ((LocalDate.now().toEpochDay() * 37) % total).toInt()
+}
+
+object Paleta {
+    private val cartoes = intArrayOf(
+        R.drawable.card_ambar, R.drawable.card_menta, R.drawable.card_lavanda,
+        R.drawable.card_coral, R.drawable.card_ceu, R.drawable.card_limao,
+    )
+    fun cartao(i: Int) = cartoes[((i % cartoes.size) + cartoes.size) % cartoes.size]
+}
+
+object Prefs {
+    private fun p(ctx: Context) = ctx.getSharedPreferences("estado", Context.MODE_PRIVATE)
+
+    fun virada(ctx: Context): Int = p(ctx).getInt("virada", -1)
+    fun setVirada(ctx: Context, item: Int) = p(ctx).edit().putInt("virada", item).apply()
+
+    fun noticiasJson(ctx: Context): String? = p(ctx).getString("noticias", null)
+    fun diaNoticias(ctx: Context): String? = p(ctx).getString("dia_noticias", null)
+    fun vistas(ctx: Context): List<String> =
+        p(ctx).getString("vistas", "")!!.split('\n').filter { it.isNotBlank() }
+
+    fun salvarNoticias(ctx: Context, json: String, dia: String, vistas: List<String>) {
+        p(ctx).edit()
+            .putString("noticias", json)
+            .putString("dia_noticias", dia)
+            .putString("vistas", vistas.takeLast(300).joinToString("\n"))
+            .putLong("atualizado_em", System.currentTimeMillis())
+            .apply()
+    }
+
+    fun atualizadoEm(ctx: Context): Long = p(ctx).getLong("atualizado_em", 0)
+}

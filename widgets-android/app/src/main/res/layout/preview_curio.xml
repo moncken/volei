@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="4dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:paddingStart="14dp" android:fontFamily="@font/fraunces_italic"
+        android:text="Curiosidades" android:textColor="#FFFFFF" android:textSize="20sp"
+        android:shadowColor="#59000000" android:shadowDy="1" android:shadowRadius="8" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+            android:layout_margin="12dp" android:background="@drawable/card_lavanda" android:rotation="3" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+            android:layout_margin="12dp" android:background="@drawable/card_ambar" android:orientation="vertical"
+            android:padding="20dp" android:rotation="-1.6">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="@font/manrope_bold" android:text="Nº 1 de 150" android:textAllCaps="true"
+                android:textColor="@color/tinta_suave" android:textSize="11sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:fontFamily="@font/fraunces_semibold"
+                android:text="O mel nunca estraga: potes de 3 mil anos foram achados comestíveis no Egito." android:textColor="@color/tinta" android:textSize="19sp" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

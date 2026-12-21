@@ -1,0 +1,144 @@
+package br.moncken.widgets
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.RemoteViews
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assume
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.io.FileOutputStream
+
+/**
+ * Desenha os cartões como apareceriam no widget, sobre um papel de parede, e salva PNGs.
+ * Não substitui o teste no aparelho, mas mostra cortes de texto, cores e fontes.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w412dp-h892dp-xxhdpi")
+class VisualTest {
+    private val ctx: Context = ApplicationProvider.getApplicationContext()
+    private val saida = File(System.getProperty("visual.out") ?: "build/visual").apply { mkdirs() }
+
+    private fun dp(v: Int) = (v * ctx.resources.displayMetrics.density).toInt()
+
+    private fun cartaoCurio(idx: Int, pos: Int, porque: Boolean): View {
+        val c = Curiosidades.todas(ctx)[idx]
+        val rv = RemoteViews(ctx.packageName, intArrayOf(R.layout.item_curio_0, R.layout.item_curio_1, R.layout.item_curio_2)[pos % 3])
+        rv.setInt(R.id.card, "setBackgroundResource", Paleta.cartao(idx))
+        rv.setTextViewText(R.id.num, "Nº ${idx + 1} de 150")
+        rv.setTextViewText(R.id.fact, c.fato)
+        rv.setTextViewText(R.id.why, c.porque)
+        rv.setViewVisibility(R.id.front, if (porque) View.GONE else View.VISIBLE)
+        rv.setViewVisibility(R.id.back, if (porque) View.VISIBLE else View.GONE)
+        return rv.apply(ctx, FrameLayout(ctx))
+    }
+
+    private fun cartaoNoticia(n: Noticia, pos: Int): View {
+        val rv = RemoteViews(ctx.packageName, intArrayOf(R.layout.item_news_0, R.layout.item_news_1, R.layout.item_news_2)[pos % 3])
+        rv.setInt(R.id.card, "setBackgroundResource", Paleta.cartao(intArrayOf(1, 0, 2)[pos % 3]))
+        rv.setTextViewText(R.id.tag, n.tema)
+        rv.setTextViewText(R.id.title, n.titulo)
+        rv.setTextViewText(R.id.summary, n.resumo)
+        rv.setTextViewText(R.id.source, "Fonte: ${n.fonte} · toque no título para ler")
+        return rv.apply(ctx, FrameLayout(ctx))
+    }
+
+    /** Monta o cabeçalho do widget e uma pilha simulada (3 cartões deslocados, como no StackView). */
+    private fun widget(layout: Int, cartoes: List<View>, alturaDp: Int): View {
+        val w = RemoteViews(ctx.packageName, layout).apply(ctx, FrameLayout(ctx)) as LinearLayout
+        val area = w.getChildAt(1) as FrameLayout
+        area.removeAllViews()
+        cartoes.reversed().forEachIndexed { i, v ->
+            val nivel = cartoes.size - 1 - i
+            v.translationX = dp(8 * nivel).toFloat()
+            v.translationY = -dp(8 * nivel).toFloat()
+            v.scaleX = 1f - 0.05f * nivel; v.scaleY = 1f - 0.05f * nivel
+            area.addView(v, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+        w.layoutParams = ViewGroup.LayoutParams(dp(380), dp(alturaDp))
+        return w
+    }
+
+    private fun salvar(nome: String, conteudo: List<View>) {
+        val tela = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(40), dp(16), dp(40))
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.parseColor("#7A3F6B"), Color.parseColor("#2A2468"), Color.parseColor("#0F5C55")))
+            conteudo.forEach { v ->
+                addView(v, LinearLayout.LayoutParams(v.layoutParams.width, v.layoutParams.height).apply { bottomMargin = dp(24) })
+            }
+        }
+        val wSpec = View.MeasureSpec.makeMeasureSpec(dp(412), View.MeasureSpec.EXACTLY)
+        val hSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        tela.measure(wSpec, hSpec)
+        tela.layout(0, 0, tela.measuredWidth, tela.measuredHeight)
+        val bmp = Bitmap.createBitmap(tela.width, tela.height, Bitmap.Config.ARGB_8888)
+        tela.draw(Canvas(bmp))
+        FileOutputStream(File(saida, "$nome.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test
+    fun desenhar() {
+        val todas = Curiosidades.todas(ctx)
+        // os fatos mais longos, para ver se cabem
+        val longos = todas.indices.sortedByDescending { todas[it].fato.length }.take(2)
+        val longosPorque = todas.indices.sortedByDescending { todas[it].porque.length }.take(1)
+        val exemplo = listOf(
+            Noticia("Programa de reflorestamento planta meio milhão de mudas nativas anualmente em áreas impactadas pela Usina de Porto Primavera",
+                "Projeto recupera matas ciliares e já devolveu espécies de aves à região.", "https://g1.globo.com", "g1 Natureza", "Natureza"),
+            Noticia("Implante para tratamento da toxoplasmose ocular conquista prêmio", "", "https://jornal.usp.br", "Jornal da USP", "Ciência"),
+            Noticia("x", "", "https://a", "a", "a"),
+        )
+        salvar("tela", listOf(
+            widget(R.layout.widget_curio, listOf(cartaoCurio(0, 0, false), cartaoCurio(1, 1, false), cartaoCurio(2, 2, false)), 250),
+            widget(R.layout.widget_news, exemplo.mapIndexed { i, n -> cartaoNoticia(n, i) }, 330),
+        ))
+        salvar("limites", listOf(
+            widget(R.layout.widget_curio, listOf(cartaoCurio(longos[0], 0, false)), 250),
+            widget(R.layout.widget_curio, listOf(cartaoCurio(longos[1], 1, false)), 250),
+            widget(R.layout.widget_curio, listOf(cartaoCurio(longosPorque[0], 2, true)), 250),
+            widget(R.layout.widget_curio, listOf(cartaoCurio(0, 0, true)), 250),
+        ))
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class NoticiasTest {
+    private val ctx: Context = ApplicationProvider.getApplicationContext()
+
+    @Test
+    fun filtro() {
+        assert(Noticias.pontuar("Programa de reflorestamento planta meio milhão de mudas nativas", "") > 0)
+        assert(Noticias.pontuar("Mortes violentas intencionais caem 9,4% no ano", "") > 0)
+        assert(Noticias.pontuar("Moraes reduz penas de mais 27 condenados", "") < 0)
+        assert(Noticias.pontuar("Idosa de 103 anos costura 150 naninhas para doar", "") < 0)
+        assert(Noticias.pontuar("Quem foi Lance Henriksen, ator de 'Aliens'", "") < 0)
+        assert(Noticias.pontuar("Tiroteio deixa oito mortos em Salvador", "") < 0)
+    }
+
+    /** Busca de verdade nos feeds (só roda com -Dnoticias.live=true). */
+    @Test
+    fun buscaReal() {
+        Assume.assumeTrue(System.getProperty("noticias.live") == "true")
+        val ok = Noticias.atualizar(ctx, forcar = true)
+        val lista = Noticias.salvas(ctx)
+        println("RESULTADO ok=$ok")
+        lista.forEach { println("NOTICIA [${it.fonte} | ${it.tema}] ${it.titulo}\n   ${it.resumo}\n   ${it.link}") }
+        assert(lista.size == 3)
+        assert(lista.map { it.fonte }.toSet().size == 3)
+    }
+}
