@@ -37,6 +37,9 @@ object Paleta {
 object Prefs {
     private fun p(ctx: Context) = ctx.getSharedPreferences("estado", Context.MODE_PRIVATE)
 
+    fun posicao(ctx: Context, tipo: String): Int = p(ctx).getInt("pos_$tipo", 0)
+    fun setPosicao(ctx: Context, tipo: String, pos: Int) = p(ctx).edit().putInt("pos_$tipo", pos).apply()
+
     fun virada(ctx: Context): Int = p(ctx).getInt("virada", -1)
     fun setVirada(ctx: Context, item: Int) = p(ctx).edit().putInt("virada", item).apply()
 

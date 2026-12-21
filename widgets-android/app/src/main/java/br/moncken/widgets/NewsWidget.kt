@@ -22,16 +22,34 @@ class NewsWidget : AppWidgetProvider() {
     override fun onReceive(ctx: Context, intent: Intent) {
         super.onReceive(ctx, intent)
         if (intent.action == ACAO_PROXIMA) {
-            val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1)
-            if (id != -1) {
-                AppWidgetManager.getInstance(ctx).partiallyUpdateAppWidget(id,
-                    RemoteViews(ctx.packageName, R.layout.widget_news).apply { showNext(R.id.stack) })
+            val total = Noticias.salvas(ctx).size
+            if (total == 0) return
+            val pos = (Prefs.posicao(ctx, TIPO) + 1) % total
+            Prefs.setPosicao(ctx, TIPO, pos)
+            val mgr = AppWidgetManager.getInstance(ctx)
+            ids(ctx).forEach { id ->
+                mgr.partiallyUpdateAppWidget(id, RemoteViews(ctx.packageName, R.layout.widget_news).apply {
+                    showNext(R.id.stack)
+                    enfeitar(ctx, this, pos)
+                })
             }
         }
     }
 
     companion object {
         const val ACAO_PROXIMA = "br.moncken.widgets.PROXIMA_NOTICIA"
+        const val TIPO = "news"
+        val CORES = intArrayOf(1, 0, 2) // menta, âmbar, lavanda
+
+        fun ids(ctx: Context): IntArray = AppWidgetManager.getInstance(ctx)
+            .getAppWidgetIds(ComponentName(ctx, NewsWidget::class.java))
+
+        fun enfeitar(ctx: Context, rv: RemoteViews, pos: Int) {
+            val total = Noticias.salvas(ctx).size
+            rv.setTextViewText(R.id.counter, if (total == 0) "" else "${pos + 1} de $total hoje")
+            rv.setInt(R.id.pile1, "setBackgroundResource", Paleta.cartao(CORES[(pos + 1) % 3]))
+            rv.setInt(R.id.pile2, "setBackgroundResource", Paleta.cartao(CORES[(pos + 2) % 3]))
+        }
 
         fun montar(ctx: Context, id: Int) = RemoteViews(ctx.packageName, R.layout.widget_news).apply {
             val servico = Intent(ctx, NewsService::class.java)
@@ -40,23 +58,32 @@ class NewsWidget : AppWidgetProvider() {
             @Suppress("DEPRECATION")
             setRemoteAdapter(R.id.stack, servico)
             setEmptyView(R.id.stack, R.id.empty)
+            val pos = Prefs.posicao(ctx, TIPO)
+            setDisplayedChild(R.id.stack, pos)
+            enfeitar(ctx, this, pos)
 
             // Modelo explícito (exigência do Android 14); cada cartão completa com o link.
             val abrir = Intent(ctx, AbrirMateriaActivity::class.java)
             setPendingIntentTemplate(R.id.stack, PendingIntent.getActivity(
                 ctx, id, abrir, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE))
 
-            val proxima = Intent(ctx, NewsWidget::class.java).setAction(ACAO_PROXIMA)
-                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-            setOnClickPendingIntent(R.id.btn_next, PendingIntent.getBroadcast(
-                ctx, 200_000 + id, proxima, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+            val proxima = PendingIntent.getBroadcast(
+                ctx, 200_000 + id, Intent(ctx, NewsWidget::class.java).setAction(ACAO_PROXIMA),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            setOnClickPendingIntent(R.id.btn_next, proxima)
+            setOnClickPendingIntent(R.id.pile1, proxima)
+            setOnClickPendingIntent(R.id.pile2, proxima)
         }
 
+        /** Chamado depois de buscar notícias: recarrega e, se mudou o dia, volta para a primeira. */
         @Suppress("DEPRECATION")
-        fun atualizarDados(ctx: Context) {
+        fun atualizarDados(ctx: Context, novas: Boolean = false) {
             val mgr = AppWidgetManager.getInstance(ctx)
-            val ids = mgr.getAppWidgetIds(ComponentName(ctx, NewsWidget::class.java))
-            if (ids.isNotEmpty()) mgr.notifyAppWidgetViewDataChanged(ids, R.id.stack)
+            val ids = ids(ctx)
+            if (ids.isEmpty()) return
+            if (novas) Prefs.setPosicao(ctx, TIPO, 0)
+            ids.forEach { mgr.updateAppWidget(it, montar(ctx, it)) }
+            mgr.notifyAppWidgetViewDataChanged(ids, R.id.stack)
         }
     }
 }
@@ -85,15 +112,15 @@ class NewsService : RemoteViewsService() {
         override fun onDataSetChanged() { lista = Noticias.salvas(ctx) }
         override fun onDestroy() {}
         override fun getCount() = lista.size
-        override fun getViewTypeCount() = 3
+        override fun getViewTypeCount() = 1
         override fun getItemId(pos: Int) = pos.toLong()
         override fun hasStableIds() = true
         override fun getLoadingView(): RemoteViews? = null
 
         override fun getViewAt(pos: Int): RemoteViews {
             val n = lista[pos]
-            return RemoteViews(ctx.packageName, LAYOUTS[pos % LAYOUTS.size]).apply {
-                setInt(R.id.card, "setBackgroundResource", Paleta.cartao(CORES[pos % CORES.size]))
+            return RemoteViews(ctx.packageName, R.layout.item_news).apply {
+                setInt(R.id.card, "setBackgroundResource", Paleta.cartao(NewsWidget.CORES[pos % 3]))
                 setTextViewText(R.id.tag, n.tema)
                 setTextViewText(R.id.title, n.titulo)
                 setTextViewText(R.id.summary, n.resumo)
@@ -102,11 +129,6 @@ class NewsService : RemoteViewsService() {
                 setOnClickFillInIntent(R.id.title, abrir)
                 setOnClickFillInIntent(R.id.card, abrir)
             }
-        }
-
-        companion object {
-            val LAYOUTS = intArrayOf(R.layout.item_news_0, R.layout.item_news_1, R.layout.item_news_2)
-            val CORES = intArrayOf(1, 0, 2) // menta, âmbar, lavanda
         }
     }
 }

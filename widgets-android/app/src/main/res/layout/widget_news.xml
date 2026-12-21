@@ -12,9 +12,8 @@
         android:paddingStart="14dp"
         android:paddingEnd="6dp">
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:fontFamily="@font/fraunces_italic"
             android:shadowColor="#59000000"
             android:shadowDy="1"
@@ -22,25 +21,63 @@
             android:text="@string/widget_news"
             android:textColor="#FFFFFF"
             android:textSize="20sp" />
+        <TextView
+            android:id="@+id/counter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/manrope_bold"
+            android:shadowColor="#59000000"
+            android:shadowDy="1"
+            android:shadowRadius="8"
+            android:textColor="#D9FFFFFF"
+            android:textSize="12sp" />
         <ImageView
             android:id="@+id/btn_next"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:background="@drawable/btn_round"
             android:contentDescription="Próxima notícia"
-            android:padding="10dp"
+            android:padding="11dp"
             android:src="@drawable/ic_next" />
     </LinearLayout>
-
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="4dp"
         android:layout_weight="1">
-        <StackView
+        <FrameLayout
+            android:id="@+id/pile2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="27dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginBottom="7dp"
+            android:background="@drawable/card_lavanda"
+            android:rotation="-3.8"
+            android:scaleX="0.94"
+            android:scaleY="0.94" />
+        <FrameLayout
+            android:id="@+id/pile1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="19dp"
+            android:layout_marginTop="19dp"
+            android:layout_marginEnd="5dp"
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/card_menta"
+            android:rotation="2.8"
+            android:scaleX="0.97"
+            android:scaleY="0.97" />
+        <AdapterViewFlipper
             android:id="@+id/stack"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:loopViews="true" />
+            android:inAnimation="@animator/card_in"
+            android:loopViews="true"
+            android:outAnimation="@animator/card_out" />
         <TextView
             android:id="@+id/empty"
             android:layout_width="match_parent"

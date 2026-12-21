@@ -23,7 +23,7 @@
             android:layout_marginTop="12dp"
             android:fontFamily="@font/manrope_medium"
             android:lineSpacingMultiplier="1.25"
-            android:text="Dois widgets para a tela inicial. Deslize o cartão de cima para cima ou para baixo para passar ao próximo; ele vai para o fim da pilha. Em Curiosidades, toque no cartão para ver o porquê. Em Boas notícias, toque no título para abrir a matéria."
+            android:text="Dois widgets para a tela inicial. Para passar ao próximo cartão, toque no botão › ou nos cartões de trás da pilha: o da frente sai voando e vai para o fim. Em Curiosidades, toque no cartão para ver o porquê. Em Boas notícias, toque no título para abrir a matéria. As notícias são buscadas pelo próprio app a cada 4 horas."
             android:textColor="#D9FFFFFF"
             android:textSize="15sp" />
         <Button

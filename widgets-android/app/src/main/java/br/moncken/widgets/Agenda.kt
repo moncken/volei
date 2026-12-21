@@ -17,9 +17,10 @@ import java.util.concurrent.TimeUnit
 
 class AtualizarWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        val antes = Prefs.noticiasJson(applicationContext)
         val ok = runCatching { Noticias.atualizar(applicationContext, inputData.getBoolean("forcar", false)) }
             .getOrDefault(false)
-        NewsWidget.atualizarDados(applicationContext)
+        NewsWidget.atualizarDados(applicationContext, novas = Prefs.noticiasJson(applicationContext) != antes)
         CurioWidget.atualizarDados(applicationContext) // troca a curiosidade do topo quando vira o dia
         if (ok) Result.success() else Result.retry()
     }

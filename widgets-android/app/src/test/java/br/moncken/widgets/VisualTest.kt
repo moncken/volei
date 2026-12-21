@@ -35,9 +35,9 @@ class VisualTest {
 
     private fun cartaoCurio(idx: Int, pos: Int, porque: Boolean): View {
         val c = Curiosidades.todas(ctx)[idx]
-        val rv = RemoteViews(ctx.packageName, intArrayOf(R.layout.item_curio_0, R.layout.item_curio_1, R.layout.item_curio_2)[pos % 3])
+        val rv = RemoteViews(ctx.packageName, R.layout.item_curio)
         rv.setInt(R.id.card, "setBackgroundResource", Paleta.cartao(idx))
-        rv.setTextViewText(R.id.num, "Nº ${idx + 1} de 150")
+        rv.setTextViewText(R.id.num, "Nº ${idx + 1}")
         rv.setTextViewText(R.id.fact, c.fato)
         rv.setTextViewText(R.id.why, c.porque)
         rv.setViewVisibility(R.id.front, if (porque) View.GONE else View.VISIBLE)
@@ -46,7 +46,7 @@ class VisualTest {
     }
 
     private fun cartaoNoticia(n: Noticia, pos: Int): View {
-        val rv = RemoteViews(ctx.packageName, intArrayOf(R.layout.item_news_0, R.layout.item_news_1, R.layout.item_news_2)[pos % 3])
+        val rv = RemoteViews(ctx.packageName, R.layout.item_news)
         rv.setInt(R.id.card, "setBackgroundResource", Paleta.cartao(intArrayOf(1, 0, 2)[pos % 3]))
         rv.setTextViewText(R.id.tag, n.tema)
         rv.setTextViewText(R.id.title, n.titulo)
@@ -55,18 +55,19 @@ class VisualTest {
         return rv.apply(ctx, FrameLayout(ctx))
     }
 
-    /** Monta o cabeçalho do widget e uma pilha simulada (3 cartões deslocados, como no StackView). */
-    private fun widget(layout: Int, cartoes: List<View>, alturaDp: Int): View {
-        val w = RemoteViews(ctx.packageName, layout).apply(ctx, FrameLayout(ctx)) as LinearLayout
+    /** O widget real, com o cartão da frente no lugar do AdapterViewFlipper (que precisa do launcher). */
+    private fun widget(layout: Int, cartoes: List<View>, alturaDp: Int, contador: String = "12 de 150", pilha: IntArray = intArrayOf(1, 2)): View {
+        val rv = RemoteViews(ctx.packageName, layout)
+        rv.setTextViewText(R.id.counter, contador)
+        rv.setInt(R.id.pile1, "setBackgroundResource", Paleta.cartao(pilha[0]))
+        rv.setInt(R.id.pile2, "setBackgroundResource", Paleta.cartao(pilha[1]))
+        val w = rv.apply(ctx, FrameLayout(ctx)) as LinearLayout
         val area = w.getChildAt(1) as FrameLayout
-        area.removeAllViews()
-        cartoes.reversed().forEachIndexed { i, v ->
-            val nivel = cartoes.size - 1 - i
-            v.translationX = dp(8 * nivel).toFloat()
-            v.translationY = -dp(8 * nivel).toFloat()
-            v.scaleX = 1f - 0.05f * nivel; v.scaleY = 1f - 0.05f * nivel
-            area.addView(v, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        }
+        val flipper = area.findViewById<View>(R.id.stack)
+        val i = area.indexOfChild(flipper)
+        area.removeView(flipper)
+        area.findViewById<View>(R.id.empty).visibility = View.GONE
+        area.addView(cartoes.first(), i, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         w.layoutParams = ViewGroup.LayoutParams(dp(380), dp(alturaDp))
         return w
     }
@@ -104,7 +105,7 @@ class VisualTest {
         )
         salvar("tela", listOf(
             widget(R.layout.widget_curio, listOf(cartaoCurio(0, 0, false), cartaoCurio(1, 1, false), cartaoCurio(2, 2, false)), 250),
-            widget(R.layout.widget_news, exemplo.mapIndexed { i, n -> cartaoNoticia(n, i) }, 330),
+            widget(R.layout.widget_news, exemplo.mapIndexed { i, n -> cartaoNoticia(n, i) }, 330, "1 de 3 hoje", intArrayOf(0, 2)),
         ))
         salvar("limites", listOf(
             widget(R.layout.widget_curio, listOf(cartaoCurio(longos[0], 0, false)), 250),
@@ -140,5 +141,20 @@ class NoticiasTest {
         lista.forEach { println("NOTICIA [${it.fonte} | ${it.tema}] ${it.titulo}\n   ${it.resumo}\n   ${it.link}") }
         assert(lista.size == 3)
         assert(lista.map { it.fonte }.toSet().size == 3)
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "xxhdpi")
+class AnimacaoTest {
+    @Test
+    fun animacoesCarregam() {
+        val ctx: Context = ApplicationProvider.getApplicationContext()
+        val w = RemoteViews(ctx.packageName, R.layout.widget_curio).apply(ctx, FrameLayout(ctx))
+        val f = w.findViewById<android.widget.AdapterViewFlipper>(R.id.stack)
+        val saida = f.outAnimation.values.joinToString { it.toString() }
+        val entrada = f.inAnimation.values.joinToString { it.toString() }
+        println("SAIDA $saida\nENTRADA $entrada")
+        assert("translationX" in saida && "alpha" in entrada)
     }
 }
