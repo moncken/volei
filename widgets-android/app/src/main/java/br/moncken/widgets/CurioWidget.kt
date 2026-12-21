@@ -37,8 +37,9 @@ class CurioWidget : AppWidgetProvider() {
                 Prefs.setPosicao(ctx, TIPO, pos)
                 val mgr = AppWidgetManager.getInstance(ctx)
                 ids(ctx).forEach { id ->
+                    // Posição absoluta (não "showNext"): continua certa mesmo se o launcher reaplicar a atualização.
                     mgr.partiallyUpdateAppWidget(id, RemoteViews(ctx.packageName, R.layout.widget_curio).apply {
-                        showNext(R.id.stack)
+                        setDisplayedChild(R.id.stack, pos)
                         enfeitar(ctx, this, pos)
                     })
                 }
@@ -76,9 +77,10 @@ class CurioWidget : AppWidgetProvider() {
             @Suppress("DEPRECATION")
             setRemoteAdapter(R.id.stack, servico)
             setEmptyView(R.id.stack, R.id.empty)
-            val pos = Prefs.posicao(ctx, TIPO)
-            setDisplayedChild(R.id.stack, pos)
-            enfeitar(ctx, this, pos)
+            // Ao remontar, a pilha recomeça do primeiro cartão do dia (o adaptador ainda não está
+            // conectado aqui, então pedir outra posição seria ignorado e o contador ficaria errado).
+            Prefs.setPosicao(ctx, TIPO, 0)
+            enfeitar(ctx, this, 0)
 
             val virar = Intent(ctx, CurioWidget::class.java).setAction(ACAO_VIRAR)
             setPendingIntentTemplate(R.id.stack, PendingIntent.getBroadcast(
@@ -90,6 +92,11 @@ class CurioWidget : AppWidgetProvider() {
             setOnClickPendingIntent(R.id.btn_next, proxima)
             setOnClickPendingIntent(R.id.pile1, proxima)
             setOnClickPendingIntent(R.id.pile2, proxima)
+        }
+
+        fun remontarTodos(ctx: Context) {
+            val mgr = AppWidgetManager.getInstance(ctx)
+            ids(ctx).forEach { mgr.updateAppWidget(it, montar(ctx, it)) }
         }
 
         fun ids(ctx: Context): IntArray = AppWidgetManager.getInstance(ctx)

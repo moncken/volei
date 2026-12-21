@@ -1,6 +1,7 @@
 package br.moncken.widgets
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -156,5 +157,28 @@ class AnimacaoTest {
         val entrada = f.inAnimation.values.joinToString { it.toString() }
         println("SAIDA $saida\nENTRADA $entrada")
         assert("translationX" in saida && "alpha" in entrada)
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class BotaoTest {
+    @Test
+    fun botaoAvancaCurio() {
+        val ctx: Context = ApplicationProvider.getApplicationContext()
+        androidx.work.WorkManager.initialize(ctx, androidx.work.Configuration.Builder()
+            .setExecutor(java.util.concurrent.Executors.newSingleThreadExecutor()).build())
+        val sombra = org.robolectric.Shadows.shadowOf(android.appwidget.AppWidgetManager.getInstance(ctx))
+        val id = sombra.createWidget(CurioWidget::class.java, R.layout.widget_curio)
+        val antes = sombra.getViewFor(id).findViewById<android.widget.TextView>(R.id.counter).text.toString()
+        val clique = Intent(ctx, CurioWidget::class.java).setAction(CurioWidget.ACAO_PROXIMA)
+        CurioWidget().onReceive(ctx, clique)
+        CurioWidget().onReceive(ctx, clique)
+        val depois = sombra.getViewFor(id).findViewById<android.widget.TextView>(R.id.counter).text.toString()
+        println("IDS criados=$id encontrados=${CurioWidget.ids(ctx).toList()}")
+        println("CONTADOR antes=$antes depois=$depois pos=${Prefs.posicao(ctx, CurioWidget.TIPO)}")
+        // O Robolectric ignora partiallyUpdateAppWidget, então aqui só dá para checar que o toque
+        // chega ao app e avança a posição; a troca visual precisa ser vista no aparelho.
+        assert(Prefs.posicao(ctx, CurioWidget.TIPO) == 2)
     }
 }

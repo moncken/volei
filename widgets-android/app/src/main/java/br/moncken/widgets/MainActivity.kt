@@ -17,6 +17,8 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         Agenda.garantir(this)
+        CurioWidget.remontarTodos(this)
+        NewsWidget.remontarTodos(this)
 
         findViewById<Button>(R.id.add_curio).setOnClickListener { fixar(CurioWidget::class.java) }
         findViewById<Button>(R.id.add_news).setOnClickListener { fixar(NewsWidget::class.java) }

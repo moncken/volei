@@ -29,7 +29,7 @@ class NewsWidget : AppWidgetProvider() {
             val mgr = AppWidgetManager.getInstance(ctx)
             ids(ctx).forEach { id ->
                 mgr.partiallyUpdateAppWidget(id, RemoteViews(ctx.packageName, R.layout.widget_news).apply {
-                    showNext(R.id.stack)
+                    setDisplayedChild(R.id.stack, pos)
                     enfeitar(ctx, this, pos)
                 })
             }
@@ -58,9 +58,8 @@ class NewsWidget : AppWidgetProvider() {
             @Suppress("DEPRECATION")
             setRemoteAdapter(R.id.stack, servico)
             setEmptyView(R.id.stack, R.id.empty)
-            val pos = Prefs.posicao(ctx, TIPO)
-            setDisplayedChild(R.id.stack, pos)
-            enfeitar(ctx, this, pos)
+            Prefs.setPosicao(ctx, TIPO, 0)
+            enfeitar(ctx, this, 0)
 
             // Modelo explícito (exigência do Android 14); cada cartão completa com o link.
             val abrir = Intent(ctx, AbrirMateriaActivity::class.java)
@@ -81,9 +80,13 @@ class NewsWidget : AppWidgetProvider() {
             val mgr = AppWidgetManager.getInstance(ctx)
             val ids = ids(ctx)
             if (ids.isEmpty()) return
-            if (novas) Prefs.setPosicao(ctx, TIPO, 0)
-            ids.forEach { mgr.updateAppWidget(it, montar(ctx, it)) }
+            if (novas) ids.forEach { mgr.updateAppWidget(it, montar(ctx, it)) }
             mgr.notifyAppWidgetViewDataChanged(ids, R.id.stack)
+        }
+
+        fun remontarTodos(ctx: Context) {
+            val mgr = AppWidgetManager.getInstance(ctx)
+            ids(ctx).forEach { mgr.updateAppWidget(it, montar(ctx, it)) }
         }
     }
 }
