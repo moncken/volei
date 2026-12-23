@@ -50,6 +50,14 @@ object Prefs {
     fun salvarAbertura(ctx: Context, ms: Long) = p(ctx).edit().putLong("abertura_ms", ms).apply()
     fun abertura(ctx: Context): Long = p(ctx).getLong("abertura_ms", -1)
 
+    /** O que aconteceu na última vez que a camada da régua abriu (mostrado no app). */
+    fun salvarDiagnostico(ctx: Context, txt: String) = p(ctx).edit().putString("regua_diag", txt).apply()
+    fun diagnostico(ctx: Context): String? = p(ctx).getString("regua_diag", null)
+
+    fun salvarRetangulo(ctx: Context, id: Int, r: android.graphics.Rect) = p(ctx).edit().putString("regua_rect_$id", r.flattenToString()).apply()
+    fun retangulo(ctx: Context, id: Int): android.graphics.Rect? =
+        p(ctx).getString("regua_rect_$id", null)?.let { android.graphics.Rect.unflattenFromString(it) }
+
     fun noticiasJson(ctx: Context): String? = p(ctx).getString("noticias", null)
     fun diaNoticias(ctx: Context): String? = p(ctx).getString("dia_noticias", null)
     fun vistas(ctx: Context): List<String> =

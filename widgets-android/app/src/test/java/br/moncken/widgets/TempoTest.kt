@@ -110,6 +110,34 @@ class ReguaTest {
         org.junit.Assert.assertTrue("camada fechou", act.isFinishing)
     }
 
+    /** Launcher que não informa a posição: a camada abre mesmo assim e o arrasto funciona na tela toda. */
+    @Test
+    fun semPosicaoDoLauncher() {
+        iniciarWork(ctx)
+        val i = android.content.Intent(ctx, ReguaActivity::class.java)
+            .putExtra(TempoWidget.EXTRA_TIPO, TempoWidget.TIPO_FAIXA).putExtra(TempoWidget.EXTRA_HORA, 4)
+        val act = org.robolectric.Robolectric.buildActivity(ReguaActivity::class.java, i).setup().get()
+        org.robolectric.shadows.ShadowLooper.idleMainLooper()
+        org.junit.Assert.assertFalse("camada continua aberta", act.isFinishing)
+        val raiz = act.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0) as android.view.ViewGroup
+        val vista = raiz.getChildAt(0) as ReguaView
+        val lp = vista.layoutParams as android.widget.FrameLayout.LayoutParams
+        val t = android.os.SystemClock.uptimeMillis()
+        // Arrasta fora do cartão (x = 2px), só pela altura.
+        fun ev(a: Int, fy: Float) = android.view.MotionEvent.obtain(t, t, a, 2f, lp.topMargin + fy * vista.layoutParams.height, 0)
+        raiz.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_DOWN, TempoArte.yDaHora(4f)))
+        raiz.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_MOVE, TempoArte.yDaHora(20.3f)))
+        raiz.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP, TempoArte.yDaHora(20.3f)))
+        repeat(40) {
+            if (act.isFinishing) return@repeat
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(100, java.util.concurrent.TimeUnit.MILLISECONDS)
+            Thread.sleep(50)
+        }
+        org.junit.Assert.assertEquals(20, Tempo.horaMostrada(ctx))
+        org.junit.Assert.assertTrue("camada fechou", act.isFinishing)
+        println("DIAG " + Prefs.diagnostico(ctx))
+    }
+
     @Test
     fun lerOpenMeteo() {
         val horas = org.json.JSONArray(); val t = org.json.JSONArray(); val c = org.json.JSONArray(); val d = org.json.JSONArray()

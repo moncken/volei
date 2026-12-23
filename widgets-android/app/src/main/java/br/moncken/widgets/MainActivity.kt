@@ -111,7 +111,9 @@ class MainActivity : Activity() {
                 append("Agora: ${p.horas[h].temp}°, ${Tempo.condicao(p, h).lowercase()}. ")
                 append("Hoje entre ${p.horas.minOf { it.temp }}° e ${p.horas.maxOf { it.temp }}°.\n")
             }
-            if (ms >= 0) append("A camada da régua levou $ms ms para aparecer na última vez (sem contar o tempo do launcher).")
+            val diag = Prefs.diagnostico(this@MainActivity)
+            if (diag != null) append("Última vez que a régua abriu: $diag")
+            else if (ms >= 0) append("A camada da régua levou $ms ms para aparecer na última vez.")
         }
     }
 

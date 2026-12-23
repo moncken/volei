@@ -6,6 +6,7 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -29,7 +30,7 @@ class ReguaActivity : Activity() {
     private var id = AppWidgetManager.INVALID_APPWIDGET_ID
     private var fechando = false
     private val inicio = SystemClock.uptimeMillis()
-    private val fecharSozinho = Runnable { fechar(null) }
+    private val fecharSozinho = Runnable { fechar(null, "ninguém arrastou em 6 s") }
 
     @Suppress("DEPRECATION")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,39 +50,85 @@ class ReguaActivity : Activity() {
             thread { runCatching { TempoWidget.atualizar(app, id, hora) } }
         }
 
+        // Onde está o widget. O launcher informa o retângulo da faixa tocada (getSourceBounds); se não
+        // informar, usa a última posição conhecida deste widget; se nunca houve uma, abre no meio da tela.
         val fonte = intent.sourceBounds
-        if (fonte == null) { finish(); semAnimacao(abrindo = false); return }
-        val alvo = TempoWidget.retanguloDoWidget(tipo, horaTocada, fonte)
+        val alvo: Rect
+        if (fonte != null && !fonte.isEmpty) {
+            alvo = TempoWidget.retanguloDoWidget(tipo, horaTocada, fonte)
+            origem = "informada pelo launcher"
+            Prefs.salvarRetangulo(this, id, alvo)
+        } else {
+            val salvo = Prefs.retangulo(this, id)
+            if (salvo != null) { alvo = salvo; origem = "última conhecida (o launcher não informou)" }
+            else { alvo = estimado(); origem = "estimada no meio da tela (o launcher não informou)"; alinhado = false }
+        }
 
         val (p, carregando) = TempoWidget.previsao(this)
         val raiz = FrameLayout(this)
-        val vista = ReguaView(this, p, hora.toFloat(), carregando) { final -> fechar(final) }
-        raiz.addView(vista, FrameLayout.LayoutParams(alvo.width(), alvo.height()))
-        vista.visibility = View.INVISIBLE
+        vista = ReguaView(this, p, hora.toFloat(), carregando) { final -> fechar(final, "soltou em ${TempoArte.rotulo(final)}") }
+        val v = vista!!
+        raiz.addView(v, FrameLayout.LayoutParams(alvo.width(), alvo.height()))
+        v.visibility = View.INVISIBLE
         setContentView(raiz)
-        // Toque fora do widget fecha a camada sem mudar nada.
-        raiz.setOnTouchListener { _, e -> if (e.action == MotionEvent.ACTION_DOWN) fechar(null); true }
+        // Toques na camada: dentro do widget (com folga de 24dp nas bordas) arrastam a hora;
+        // fora, fecham sem mudar nada. Sem a posição exata, a tela toda arrasta.
+        val folga = (24 * resources.displayMetrics.density).roundToInt()
+        raiz.setOnTouchListener { _, e ->
+            val lp = v.layoutParams as FrameLayout.LayoutParams
+            if (e.actionMasked == MotionEvent.ACTION_DOWN) {
+                val dentro = e.x >= lp.leftMargin - folga && e.x <= lp.leftMargin + v.width + folga &&
+                    e.y >= lp.topMargin - folga && e.y <= lp.topMargin + v.height + folga
+                repassando = dentro || !alinhado
+                if (!repassando) { fechar(null, "toque fora do widget"); return@setOnTouchListener true }
+            }
+            if (repassando) {
+                val ev = MotionEvent.obtain(e)
+                ev.offsetLocation(-lp.leftMargin.toFloat(), -lp.topMargin.toFloat())
+                v.onTouchEvent(ev)
+                ev.recycle()
+            }
+            true
+        }
         raiz.post {
             val pos = IntArray(2)
             raiz.getLocationOnScreen(pos)
-            val lp = vista.layoutParams as FrameLayout.LayoutParams
+            val lp = v.layoutParams as FrameLayout.LayoutParams
             lp.leftMargin = alvo.left - pos[0]
             lp.topMargin = alvo.top - pos[1]
-            vista.layoutParams = lp
-            vista.visibility = View.VISIBLE
-            vista.post { Prefs.salvarAbertura(this, SystemClock.uptimeMillis() - inicio) }
+            v.layoutParams = lp
+            v.visibility = View.VISIBLE
+            v.post { abriuEm = SystemClock.uptimeMillis() - inicio; Prefs.salvarAbertura(this, abriuEm) }
         }
         // Se ninguém arrastar, a camada não fica presa por cima da tela inicial.
-        main.postDelayed(fecharSozinho, 3500)
+        main.postDelayed(fecharSozinho, 6000)
     }
 
-    fun tocou() = main.removeCallbacks(fecharSozinho)
-    fun soltou() { main.removeCallbacks(fecharSozinho); main.postDelayed(fecharSozinho, 3500) }
+    private var vista: ReguaView? = null
+    private var origem = ""
+    private var alinhado = true
+    private var repassando = false
+    private var abriuEm = -1L
+    var toques = 0
+
+    /** Sem posição: o tamanho do widget (pelo que o launcher informa em dp) no meio da tela. */
+    private fun estimado(): Rect {
+        val d = resources.displayMetrics
+        val op = AppWidgetManager.getInstance(this).getAppWidgetOptions(id)
+        val w = ((op.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 180) * d.density).roundToInt()
+        val h = ((op.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).takeIf { it > 0 } ?: 186) * d.density).roundToInt()
+        val x = (d.widthPixels - w) / 2; val y = (d.heightPixels * 0.42f - h / 2f).roundToInt().coerceAtLeast(0)
+        return Rect(x, y, x + w, y + h)
+    }
+
+    fun tocou() { toques++; main.removeCallbacks(fecharSozinho) }
+    fun soltou() { main.removeCallbacks(fecharSozinho); main.postDelayed(fecharSozinho, 6000) }
 
     /** Fecha a camada; se [hora] não for nula, o widget fica nessa hora (redesenhado antes de fechar). */
-    private fun fechar(hora: Int?) {
+    private fun fechar(hora: Int?, motivo: String) {
         if (fechando) return
         fechando = true
+        diagnostico(motivo)
         main.removeCallbacks(fecharSozinho)
         if (hora == null) { finish(); semAnimacao(abrindo = false); return }
         Tempo.escolher(this, hora)
@@ -104,10 +151,14 @@ class ReguaActivity : Activity() {
         } else overridePendingTransition(0, 0)
     }
 
-    override fun onPause() {
-        super.onPause()
-        // Saiu por outro caminho (botão de início, notificação): não deixa a camada para trás.
-        if (!fechando) { fechando = true; finish() }
+    private fun diagnostico(motivo: String) = Prefs.salvarDiagnostico(this,
+        "posição $origem; apareceu em ${if (abriuEm >= 0) "$abriuEm ms" else "?"}; " +
+            "eventos de toque recebidos: $toques; fechou: $motivo.")
+
+    // Uma pausa rápida (o launcher terminando a animação de abrir) não fecha a camada; só sair de vez.
+    override fun onStop() {
+        super.onStop()
+        if (!fechando) { fechando = true; diagnostico("a camada saiu da tela (início, voltar ou outro app)"); finish() }
     }
 }
 
