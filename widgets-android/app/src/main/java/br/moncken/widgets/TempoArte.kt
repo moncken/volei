@@ -227,6 +227,12 @@ object TempoArte {
 
     /** Tamanho do widget em pixels, a partir do que o launcher informa (retrato: largura mínima, altura máxima). */
     fun tamanho(ctx: Context, id: Int): Triple<Int, Int, Float> {
+        // Se a camada da régua já viu o widget na tela, usa o tamanho real (a Samsung informa um maior).
+        Prefs.retangulo(ctx, id)?.takeIf { it.width() > 0 && it.height() > 0 }?.let { r ->
+            val d = ctx.resources.displayMetrics.density
+            val (w, h) = pixels(ctx, r.width() / d, r.height() / d)
+            return Triple(w, h, w * d / r.width())
+        }
         val op = AppWidgetManager.getInstance(ctx).getAppWidgetOptions(id)
         val wDp = op.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 180
         val hDp = op.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).takeIf { it > 0 } ?: 186

@@ -81,8 +81,11 @@ class TempoWidget : AppWidgetProvider() {
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
                 .putExtra(EXTRA_TIPO, tipo).putExtra(EXTRA_HORA, hora)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            // MUTABLE de propósito: o launcher manda a posição do toque (getSourceBounds) no intent
+            // de complemento, e um PendingIntent imutável descarta esse complemento inteiro.
+            // O intent é explícito (aponta para ReguaActivity), como o Android 14 exige.
             return PendingIntent.getActivity(ctx, id * 100 + tipo * 30 + hora, i,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
         }
 
         /**

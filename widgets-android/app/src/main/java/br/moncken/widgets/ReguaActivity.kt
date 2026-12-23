@@ -114,6 +114,12 @@ class ReguaActivity : Activity() {
     /** Sem posição: o tamanho do widget (pelo que o launcher informa em dp) no meio da tela. */
     private fun estimado(): Rect {
         val d = resources.displayMetrics
+        val (pw, ph, esc) = TempoArte.tamanho(this, id)
+        if (esc > 0f) {
+            val w = (pw * d.density / esc).roundToInt(); val h = (ph * d.density / esc).roundToInt()
+            val x = (d.widthPixels - w) / 2; val y = (d.heightPixels * 0.42f - h / 2f).roundToInt().coerceAtLeast(0)
+            return Rect(x, y, x + w, y + h)
+        }
         val op = AppWidgetManager.getInstance(this).getAppWidgetOptions(id)
         val w = ((op.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 180) * d.density).roundToInt()
         val h = ((op.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).takeIf { it > 0 } ?: 186) * d.density).roundToInt()
