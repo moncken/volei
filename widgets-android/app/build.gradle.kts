@@ -11,8 +11,8 @@ android {
         applicationId = "br.moncken.widgets"
         minSdk = 26
         targetSdk = 35
-        versionCode = 12
-        versionName = "0.12"
+        versionCode = 13
+        versionName = "0.13"
     }
 
     // Chave fixa (fora do Git), para que cada nova versão instale por cima da anterior.

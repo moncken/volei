@@ -2,7 +2,7 @@
 <resources>
     <!-- Camada transparente da régua: sem fundo, sem barra, sem animação de abrir/fechar. -->
     <style name="Regua" parent="@android:style/Theme.Translucent.NoTitleBar">
-        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowAnimationStyle">@style/ReguaAnimacao</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -11,5 +11,26 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+
+    <!--
+      "@null" deixa alguns launchers usarem a animação padrão (a camada subia do fundo da tela).
+      Aqui, cada transição de abrir e fechar, de atividade e de tarefa, aponta para uma animação vazia.
+    -->
+    <style name="ReguaAnimacao">
+        <item name="android:windowEnterAnimation">@anim/nada</item>
+        <item name="android:windowExitAnimation">@anim/nada</item>
+        <item name="android:activityOpenEnterAnimation">@anim/nada</item>
+        <item name="android:activityOpenExitAnimation">@anim/nada</item>
+        <item name="android:activityCloseEnterAnimation">@anim/nada</item>
+        <item name="android:activityCloseExitAnimation">@anim/nada</item>
+        <item name="android:taskOpenEnterAnimation">@anim/nada</item>
+        <item name="android:taskOpenExitAnimation">@anim/nada</item>
+        <item name="android:taskCloseEnterAnimation">@anim/nada</item>
+        <item name="android:taskCloseExitAnimation">@anim/nada</item>
+        <item name="android:taskToFrontEnterAnimation">@anim/nada</item>
+        <item name="android:taskToFrontExitAnimation">@anim/nada</item>
+        <item name="android:taskToBackEnterAnimation">@anim/nada</item>
+        <item name="android:taskToBackExitAnimation">@anim/nada</item>
     </style>
 </resources>

@@ -37,6 +37,7 @@ class ReguaActivity : Activity() {
         super.onCreate(savedInstanceState)
         semAnimacao(abrindo = true)
         window.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
+        window.setWindowAnimations(R.style.ReguaAnimacao)
 
         id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
         val tipo = intent.getIntExtra(TempoWidget.EXTRA_TIPO, TempoWidget.TIPO_RESTO)
@@ -94,6 +95,7 @@ class ReguaActivity : Activity() {
         raiz.setOnTouchListener { _, e ->
             val lp = v.layoutParams as FrameLayout.LayoutParams
             if (e.actionMasked == MotionEvent.ACTION_DOWN) {
+                janelaParada = true; mostrar()
                 val dentro = e.x >= lp.leftMargin - folga && e.x <= lp.leftMargin + v.width * escala + folga &&
                     e.y >= lp.topMargin - folga && e.y <= lp.topMargin + v.height * escala + folga
                 repassando = dentro || !alinhado
@@ -114,14 +116,35 @@ class ReguaActivity : Activity() {
             lp.leftMargin = alvo.left - pos[0]
             lp.topMargin = alvo.top - pos[1]
             v.layoutParams = lp
-            v.visibility = View.VISIBLE
-            v.post { abriuEm = SystemClock.uptimeMillis() - inicio; Prefs.salvarAbertura(this, abriuEm) }
+            posicionada = true
+            mostrar()
         }
+        // Se o launcher ainda animar a janela (deslizando de baixo), a camada só aparece quando ela
+        // já parou no lugar; até lá o widget de verdade, já na hora tocada, continua à vista.
+        main.postDelayed({ janelaParada = true; mostrar() }, 600)
         // Se ninguém arrastar, a camada não fica presa por cima da tela inicial.
         main.postDelayed(fecharSozinho, 6000)
     }
 
     private var vista: ReguaView? = null
+    private var posicionada = false
+    private var janelaParada = false
+
+    override fun onEnterAnimationComplete() {
+        super.onEnterAnimationComplete()
+        janelaParada = true
+        mostrar()
+    }
+
+    private fun mostrar() {
+        val v = vista ?: return
+        if (!posicionada || !janelaParada || v.visibility == View.VISIBLE) return
+        v.visibility = View.VISIBLE
+        v.post {
+            abriuEm = SystemClock.uptimeMillis() - inicio
+            Prefs.salvarAbertura(this, abriuEm)
+        }
+    }
     private var origem = ""
     private var escala = 1f
     private var alinhado = true
