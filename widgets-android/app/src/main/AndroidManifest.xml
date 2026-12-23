@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Só para o botão opcional "usar onde estou" do widget do tempo. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -26,6 +28,28 @@
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.NoDisplay" />
+
+        <activity
+            android:name=".ReguaActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:screenOrientation="unspecified"
+            android:taskAffinity="br.moncken.widgets.regua"
+            android:theme="@style/Regua" />
+
+        <receiver
+            android:name=".TempoWidget"
+            android:exported="false"
+            android:label="@string/widget_tempo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tempo_info" />
+        </receiver>
 
         <receiver
             android:name=".AppAtualizado"

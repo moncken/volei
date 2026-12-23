@@ -5,4 +5,6 @@
     <string name="widget_news">Boas notícias</string>
     <string name="widget_curio_desc">150 curiosidades com o porquê</string>
     <string name="widget_news_desc">3 boas notícias por dia</string>
+    <string name="widget_tempo">Tempo</string>
+    <string name="widget_tempo_desc">Previsão do dia em pixel art: deslize pela borda esquerda para ver cada hora</string>
 </resources>

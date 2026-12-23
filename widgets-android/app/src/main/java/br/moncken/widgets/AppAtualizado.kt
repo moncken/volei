@@ -14,5 +14,9 @@ class AppAtualizado : BroadcastReceiver() {
         CurioWidget.remontarTodos(ctx)
         NewsWidget.remontarTodos(ctx)
         Agenda.garantir(ctx)
+        TempoAgenda.garantir(ctx)
+        val app = ctx.applicationContext
+        val r = goAsync()
+        kotlin.concurrent.thread { try { TempoWidget.atualizarTodos(app) } finally { r.finish() } }
     }
 }

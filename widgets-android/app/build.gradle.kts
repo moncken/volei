@@ -11,8 +11,8 @@ android {
         applicationId = "br.moncken.widgets"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "0.8"
+        versionCode = 9
+        versionName = "0.9"
     }
 
     // Chave fixa (fora do Git), para que cada nova versão instale por cima da anterior.
@@ -56,5 +56,6 @@ dependencies {
 tasks.withType<Test>().configureEach {
     systemProperty("visual.out", rootProject.file("build/visual").absolutePath)
     System.getProperty("noticias.live")?.let { systemProperty("noticias.live", it) }
+    System.getProperty("tempo.live")?.let { systemProperty("tempo.live", it) }
     testLogging { showStandardStreams = true }
 }

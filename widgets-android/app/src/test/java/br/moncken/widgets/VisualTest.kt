@@ -25,7 +25,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.io.FileOutputStream
 
-private fun iniciarWork(ctx: Context) = runCatching {
+internal fun iniciarWork(ctx: Context) = runCatching {
     androidx.work.WorkManager.initialize(ctx, androidx.work.Configuration.Builder()
         .setExecutor(java.util.concurrent.Executors.newSingleThreadExecutor()).build())
 }

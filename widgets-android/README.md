@@ -29,3 +29,12 @@ A chave de assinatura (`app/widgets.keystore`) fica fora do Git. Sem ela, o buil
 - Curiosidades: `app/src/main/assets/curiosidades.json`
 - Fontes e filtro de notícias: `app/src/main/java/br/moncken/widgets/Noticias.kt`
 - Cores: `app/src/main/res/drawable/card_*.xml`
+
+## Tempo (pixel art)
+
+- `Tempo.kt`: previsão do Open-Meteo (grátis, sem chave) para o Grajaú, ou "onde estou" pelo botão no app. Decide o clima de cada hora (noite, névoa da manhã, sol, nublado, chuva, pôr do sol, anoitecer) e o texto da condição.
+- `Cena.kt`: desenha a cena pixel a pixel em 180 de largura (lago com reflexo, montanha com neve, casinha, pinheiros, juncos, sol/lua, nuvens, chuva) e amplia sem suavizar.
+- `TempoArte.kt`: nome, condição, temperatura em fonte pixelada e a barra das 24 horas por cima da cena; o mesmo desenho serve o widget e a camada de arrastar.
+- `widget_tempo.xml`: 24 faixas de toque invisíveis na borda esquerda (0h no topo, 23h logo acima da barra). A faixa da hora i vai da altura dela até o fundo, na largura toda, para que o retângulo informado pelo launcher dê a posição exata do widget.
+- `ReguaActivity.kt`: o toque pula para a hora e abre uma camada transparente, sem animação, exatamente por cima do widget; ali o arrasto troca a hora ao vivo. Ao soltar, encaixa na hora, o widget fica nela e volta sozinho à hora atual depois de 5 minutos.
+- Testes: `TempoTest` desenha as 24 horas em `build/visual/tempo_*.png`; `ReguaTest` confere as faixas, a posição da camada e o arrasto. `-Dtempo.live=true` busca a previsão de verdade.

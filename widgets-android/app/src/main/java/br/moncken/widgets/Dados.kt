@@ -46,6 +46,10 @@ object Prefs {
     fun virada(ctx: Context): Int = p(ctx).getInt("virada", -1)
     fun setVirada(ctx: Context, item: Int) = p(ctx).edit().putInt("virada", item).apply()
 
+    /** Quanto a camada da régua levou para aparecer, da criação até o primeiro desenho (ms). */
+    fun salvarAbertura(ctx: Context, ms: Long) = p(ctx).edit().putLong("abertura_ms", ms).apply()
+    fun abertura(ctx: Context): Long = p(ctx).getLong("abertura_ms", -1)
+
     fun noticiasJson(ctx: Context): String? = p(ctx).getString("noticias", null)
     fun diaNoticias(ctx: Context): String? = p(ctx).getString("dia_noticias", null)
     fun vistas(ctx: Context): List<String> =
