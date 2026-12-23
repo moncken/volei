@@ -3,6 +3,7 @@ package br.moncken.widgets
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.test.core.app.ApplicationProvider
+import kotlin.math.roundToInt
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -136,6 +137,33 @@ class ReguaTest {
         org.junit.Assert.assertEquals(20, Tempo.horaMostrada(ctx))
         org.junit.Assert.assertTrue("camada fechou", act.isFinishing)
         println("DIAG " + Prefs.diagnostico(ctx))
+    }
+
+    /** Launcher que encolhe o widget (como a Samsung): dois toques em horas diferentes ensinam a escala. */
+    @Test
+    fun escalaDoLauncher() {
+        val s = 0.72f; val L = 56; val T = 1766; val wU = 820; val hU = 776
+        fun faixa(i: Int): android.graphics.Rect {
+            val a = TempoArte.REGUA_ALT * i / 24f
+            val top = (T + s * a * hU).roundToInt()
+            return android.graphics.Rect(L, top, L + wU, top + ((1 - a) * hU).roundToInt())
+        }
+        val l1 = Geometria.leitura(TempoWidget.TIPO_FAIXA, 14, faixa(14))
+        org.junit.Assert.assertNull(Geometria.calibrar(null, l1))
+        val l2 = Geometria.leitura(TempoWidget.TIPO_FAIXA, 3, faixa(3))
+        val aprendida = Geometria.calibrar(l1, l2)!!
+        org.junit.Assert.assertEquals(s, aprendida, 0.01f)
+        val r = Geometria.naTela(l2, aprendida)
+        org.junit.Assert.assertEquals(L, r.left)
+        org.junit.Assert.assertEquals(T.toFloat(), r.top.toFloat(), 2f)
+        org.junit.Assert.assertEquals(s * wU, r.width().toFloat(), 3f)
+        org.junit.Assert.assertEquals(s * hU, r.height().toFloat(), 3f)
+        // O resto do widget (sem deslocamento vertical) também ensina, pela esquerda.
+        val resto = android.graphics.Rect((L + s * TempoArte.REGUA_LARG * wU).roundToInt(), T, 0, T + hU)
+        resto.right = resto.left + ((1 - TempoArte.REGUA_LARG) * wU).roundToInt()
+        org.junit.Assert.assertEquals(s, Geometria.calibrar(l1, Geometria.leitura(TempoWidget.TIPO_RESTO, 0, resto))!!, 0.01f)
+        // Mesma hora duas vezes: não dá para saber.
+        org.junit.Assert.assertNull(Geometria.calibrar(l1, Geometria.leitura(TempoWidget.TIPO_FAIXA, 14, faixa(14))))
     }
 
     @Test

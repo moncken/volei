@@ -24,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 class TempoWidget : AppWidgetProvider() {
@@ -144,5 +145,64 @@ object TempoAgenda {
         WorkManager.getInstance(ctx).enqueueUniqueWork("tempo_volta", ExistingWorkPolicy.REPLACE,
             OneTimeWorkRequestBuilder<TempoWorker>().setInputData(workDataOf("so_desenhar" to true))
                 .setInitialDelay(Tempo.VOLTA_MIN * 60 + 5, TimeUnit.SECONDS).build())
+    }
+}
+
+/**
+ * Uma leitura do retângulo que o launcher informa para a faixa tocada.
+ * O Android calcula o canto (left/top) já na escala da tela, mas a largura e a altura sem a escala
+ * que o launcher aplica ao widget (a Samsung encolhe o widget para caber na grade). Então guardamos
+ * o canto, o deslocamento desse canto dentro do widget ([offX], [offY], em pixels sem escala) e o
+ * tamanho sem escala ([wU], [hU]).
+ */
+data class Leitura(val left: Int, val top: Int, val offX: Float, val offY: Float, val wU: Int, val hU: Int) {
+    fun texto() = "$left,$top,$offX,$offY,$wU,$hU"
+    companion object {
+        fun de(t: String?): Leitura? = t?.split(",")?.takeIf { it.size == 6 }?.let {
+            runCatching { Leitura(it[0].toInt(), it[1].toInt(), it[2].toFloat(), it[3].toFloat(), it[4].toInt(), it[5].toInt()) }.getOrNull()
+        }
+    }
+}
+
+object Geometria {
+    /** Escala usada até o app aprender a do launcher (o widget do Grajaú na Samsung saiu 0,72). */
+    fun escalaInicial() = if (android.os.Build.MANUFACTURER.equals("samsung", ignoreCase = true)) 0.72f else 1f
+
+    fun leitura(tipo: Int, hora: Int, b: Rect): Leitura = when (tipo) {
+        TempoWidget.TIPO_FAIXA -> {
+            val a = TempoArte.REGUA_ALT * hora / 24f
+            val hU = (b.height() / (1f - a)).roundToInt()
+            Leitura(b.left, b.top, 0f, a * hU, b.width(), hU)
+        }
+        TempoWidget.TIPO_RESTO -> {
+            val wU = (b.width() / (1f - TempoArte.REGUA_LARG)).roundToInt()
+            Leitura(b.left, b.top, TempoArte.REGUA_LARG * wU, 0f, wU, b.height())
+        }
+        else -> {
+            val hU = (b.height() / (1f - TempoArte.REGUA_ALT)).roundToInt()
+            Leitura(b.left, b.top, 0f, TempoArte.REGUA_ALT * hU, b.width(), hU)
+        }
+    }
+
+    /** Onde o widget aparece de verdade na tela, com a escala [s]. */
+    fun naTela(l: Leitura, s: Float): Rect {
+        val x = (l.left - s * l.offX).roundToInt(); val y = (l.top - s * l.offY).roundToInt()
+        return Rect(x, y, x + (s * l.wU).roundToInt(), y + (s * l.hU).roundToInt())
+    }
+
+    /**
+     * Duas leituras do mesmo widget, parado, em pontos diferentes (horas diferentes da régua, ou a régua
+     * e o resto) dão a escala: o canto andou s × a diferença de deslocamento. Nula se não dá para saber.
+     */
+    fun calibrar(ant: Leitura?, nova: Leitura): Float? {
+        if (ant == null || abs(ant.wU - nova.wU) > 2 || abs(ant.hU - nova.hU) > 3) return null
+        val dX = nova.offX - ant.offX; val dY = nova.offY - ant.offY
+        val mX = (nova.left - ant.left).toFloat(); val mY = (nova.top - ant.top).toFloat()
+        // Mede pelo eixo com a maior diferença; o outro tem que bater com a mesma escala
+        // (senão o widget mudou de lugar entre os toques).
+        val s = if (abs(dY) >= abs(dX)) mY / dY else mX / dX
+        if (maxOf(abs(dX), abs(dY)) < 40) return null
+        if (abs(if (abs(dY) >= abs(dX)) mX - s * dX else mY - s * dY) > 3) return null
+        return s.takeIf { it in 0.4f..1.05f }
     }
 }

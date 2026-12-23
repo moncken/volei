@@ -55,6 +55,12 @@ object Prefs {
     fun diagnostico(ctx: Context): String? = p(ctx).getString("regua_diag", null)
 
     fun salvarRetangulo(ctx: Context, id: Int, r: android.graphics.Rect) = p(ctx).edit().putString("regua_rect_$id", r.flattenToString()).apply()
+    fun salvarLeitura(ctx: Context, id: Int, l: Leitura) = p(ctx).edit().putString("regua_leitura_$id", l.texto()).apply()
+    fun leitura(ctx: Context, id: Int): Leitura? = Leitura.de(p(ctx).getString("regua_leitura_$id", null))
+    /** Escala que o launcher aplica aos widgets, aprendida com os toques. */
+    fun salvarEscala(ctx: Context, s: Float) = p(ctx).edit().putFloat("regua_escala", s).apply()
+    fun escala(ctx: Context): Float = p(ctx).getFloat("regua_escala", Geometria.escalaInicial())
+    fun escalaAprendida(ctx: Context) = p(ctx).contains("regua_escala")
     fun retangulo(ctx: Context, id: Int): android.graphics.Rect? =
         p(ctx).getString("regua_rect_$id", null)?.let { android.graphics.Rect.unflattenFromString(it) }
 

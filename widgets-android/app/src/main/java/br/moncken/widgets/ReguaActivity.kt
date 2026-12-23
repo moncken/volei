@@ -54,21 +54,38 @@ class ReguaActivity : Activity() {
         // informar, usa a última posição conhecida deste widget; se nunca houve uma, abre no meio da tela.
         val fonte = intent.sourceBounds
         val alvo: Rect
+        var tamU: Pair<Int, Int>
         if (fonte != null && !fonte.isEmpty) {
-            alvo = TempoWidget.retanguloDoWidget(tipo, horaTocada, fonte)
-            origem = "informada pelo launcher"
+            val l = Geometria.leitura(tipo, horaTocada, fonte)
+            val aprendeu = Geometria.calibrar(Prefs.leitura(this, id), l)
+            if (aprendeu != null) Prefs.salvarEscala(this, aprendeu)
+            Prefs.salvarLeitura(this, id, l)
+            escala = Prefs.escala(this)
+            alvo = Geometria.naTela(l, escala)
+            tamU = l.wU to l.hU
+            origem = "informada pelo launcher ($fonte); escala " + "%.3f".format(escala) +
+                (if (aprendeu != null) " (aprendida agora)" else if (Prefs.escalaAprendida(this)) " (aprendida)" else " (estimada)")
             Prefs.salvarRetangulo(this, id, alvo)
         } else {
             val salvo = Prefs.retangulo(this, id)
-            if (salvo != null) { alvo = salvo; origem = "última conhecida (o launcher não informou)" }
-            else { alvo = estimado(); origem = "estimada no meio da tela (o launcher não informou)"; alinhado = false }
+            val l = Prefs.leitura(this, id)
+            if (salvo != null && l != null) {
+                alvo = salvo; tamU = l.wU to l.hU; escala = salvo.width().toFloat() / l.wU
+                origem = "última conhecida (o launcher não informou)"
+            } else {
+                alvo = estimado(); tamU = alvo.width() to alvo.height(); escala = 1f
+                origem = "estimada no meio da tela (o launcher não informou)"; alinhado = false
+            }
         }
 
         val (p, carregando) = TempoWidget.previsao(this)
         val raiz = FrameLayout(this)
         vista = ReguaView(this, p, hora.toFloat(), carregando) { final -> fechar(final, "soltou em ${TempoArte.rotulo(final)}") }
         val v = vista!!
-        raiz.addView(v, FrameLayout.LayoutParams(alvo.width(), alvo.height()))
+        // A vista tem o tamanho em que o launcher monta o widget e é encolhida pela mesma escala,
+        // para ficar idêntica ao widget por baixo (inclusive os tamanhos de letra).
+        raiz.addView(v, FrameLayout.LayoutParams(tamU.first, tamU.second))
+        v.pivotX = 0f; v.pivotY = 0f; v.scaleX = escala; v.scaleY = escala
         v.visibility = View.INVISIBLE
         setContentView(raiz)
         // Toques na camada: dentro do widget (com folga de 24dp nas bordas) arrastam a hora;
@@ -77,14 +94,14 @@ class ReguaActivity : Activity() {
         raiz.setOnTouchListener { _, e ->
             val lp = v.layoutParams as FrameLayout.LayoutParams
             if (e.actionMasked == MotionEvent.ACTION_DOWN) {
-                val dentro = e.x >= lp.leftMargin - folga && e.x <= lp.leftMargin + v.width + folga &&
-                    e.y >= lp.topMargin - folga && e.y <= lp.topMargin + v.height + folga
+                val dentro = e.x >= lp.leftMargin - folga && e.x <= lp.leftMargin + v.width * escala + folga &&
+                    e.y >= lp.topMargin - folga && e.y <= lp.topMargin + v.height * escala + folga
                 repassando = dentro || !alinhado
                 if (!repassando) { fechar(null, "toque fora do widget"); return@setOnTouchListener true }
             }
             if (repassando) {
                 val ev = MotionEvent.obtain(e)
-                ev.offsetLocation(-lp.leftMargin.toFloat(), -lp.topMargin.toFloat())
+                ev.setLocation((e.x - lp.leftMargin) / escala, (e.y - lp.topMargin) / escala)
                 v.onTouchEvent(ev)
                 ev.recycle()
             }
@@ -106,6 +123,7 @@ class ReguaActivity : Activity() {
 
     private var vista: ReguaView? = null
     private var origem = ""
+    private var escala = 1f
     private var alinhado = true
     private var repassando = false
     private var abriuEm = -1L
@@ -114,12 +132,6 @@ class ReguaActivity : Activity() {
     /** Sem posição: o tamanho do widget (pelo que o launcher informa em dp) no meio da tela. */
     private fun estimado(): Rect {
         val d = resources.displayMetrics
-        val (pw, ph, esc) = TempoArte.tamanho(this, id)
-        if (esc > 0f) {
-            val w = (pw * d.density / esc).roundToInt(); val h = (ph * d.density / esc).roundToInt()
-            val x = (d.widthPixels - w) / 2; val y = (d.heightPixels * 0.42f - h / 2f).roundToInt().coerceAtLeast(0)
-            return Rect(x, y, x + w, y + h)
-        }
         val op = AppWidgetManager.getInstance(this).getAppWidgetOptions(id)
         val w = ((op.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 } ?: 180) * d.density).roundToInt()
         val h = ((op.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).takeIf { it > 0 } ?: 186) * d.density).roundToInt()
